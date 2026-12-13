@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Code golf for parkrun pacers: 21 million results, one round trip a page"
-date: 2026-12-09 12:10:00 +0000
+date: 2026-12-10 12:10:00 +0000
 categories: [ai]
 tags: [parkrun, flask, postgres, performance, claude, deployment]
 ---
@@ -31,7 +31,7 @@ Claude's estimate for that as ordinary Postgres rows was about 90 bytes a finish
 
 The answer was that Postgres stores rows where DuckDB stores columns. Every row carries a 24-byte header, every finish needs two index entries, and "Postgres only compresses large values (TOAST), never small rows". TOAST is what Postgres does with a row too big for its 8 kB page: it compresses the largest values, then moves them out to a side table.
 
-So Claude suggested making the rows big. Each event day is one row of arrays (athlete IDs, times, age groups, age grades), with the finishing position being the index into the array, for TOAST to compress. A GIN index on the athlete IDs finds the days one runner ran. The only cost, Claude said, was "query ergonomics": one runner's results need an `unnest`.
+So Claude suggested making the rows big. Each event day is one row of arrays (athlete IDs, times, age groups, age grades), with the finishing position being the index into the array, for TOAST to compress. A GIN index on the athlete IDs finds the days one runner ran. It's an inverted index, keeping a list of days for each runner, and at 175 MB it's the one big index left: the primary key now has an entry per event day instead of per finish, and is 2.4 MB. The only cost, Claude said, was "query ergonomics": one runner's results need an `unnest`.
 
 It worked, and the whole database is 900 MB. I wanted to see how, so I benchmarked it against ordinary rows, with 21 million dummy finishes in Docker.[^bench]
 
@@ -43,11 +43,13 @@ It worked, and the whole database is 900 MB. I wanted to see how, so I benchmark
 | One runner's history | 0.4 ms | 5.5 ms |
 | Every finish of 6,000 runners | 0.4 s | 10 s |
 
-It is smaller, but not in the way either of us expected:
+It is smaller, but not in the way I expected:
 
 - **The size was right.** 93 bytes a finish against Claude's 90, and packed is a quarter of that.
 - **The reason was wrong.** Almost nothing gets compressed (the athlete IDs on 2 of 85,838 event days), because Postgres's compressor gives up unless it saves a quarter. Compression saves 8% in all. The rest is the row header and primary-key entry that each finish no longer has.
 - **It costs speed too.** One runner's history is 15 times slower, because every day they ran is unpacked in full to pick them out. At 5 ms a page doesn't notice. Pulling out every pacer's finishes took seconds, though, so those 1.35 million finishes now have a second table of ordinary rows.
+
+All of that was on my laptop, with far more memory than the VM. Limited to the 768 MB the site is allowed, the ordinary rows no longer fit in memory. Reading an event day then takes 1.5 ms against 0.4 ms packed, four times slower, and one runner's history is only twice as slow packed (6.5 ms against 3 ms) rather than 15 times.
 
 ## Why server-side rendering
 
@@ -75,7 +77,7 @@ Caddy ──► /api/*   ──► api: Flask
 
 SSR's weakness is that the server does the work on every request. Here it doesn't have to. The data changes once a week and nobody logs in, so a page is the same for every visitor. Each page is built the first time someone asks for it and kept until the data changes.
 
-The slow part is the dataset behind the insights, which is the slow kind of query in the table above: 7 to 18 seconds to build. So when the data changes it's rebuilt in the background, while visitors carry on reading the old one.
+The slow part is the dataset behind the insights, which is the slow kind of query in the table above: 7 to 18 seconds to build. So when the data changes it's rebuilt in the background into a cache, while visitors carry on reading the old one.
 
 ## One round trip, about 5 kB
 
@@ -87,7 +89,6 @@ On Sunday evening the home page was 87 kB, which is about six seconds on a slow 
 - **Only the CSS a page uses,** inline. A test checks that every class on a page has its rule on that page.
 - **Charts without script.** Every chart is inline SVG built in Python, a few hundred bytes each.
 - **50 rows at a time.** The long lists are paged.
-- **Not sending it twice.** Every page has an ETag, so a browser checking its copy gets a 304 of under 200 bytes.
 
 There's no script, font or image to fetch afterwards.[^icon] The site's first JavaScript came after launch, for a Share button and a "My parkrun" star: a line each, inline.
 
@@ -101,5 +102,5 @@ It was a lot of fun to get every page into one round trip, with no fancy framewo
 
 It's also been fun to watch 21 million results arrive on a £20 machine!
 
-[^bench]: The scripts are in [this blog's repo](https://github.com/mgjohnston/mgjohnston.github.io/tree/master/_bench/parkrun-pacers). The dummy data is 21.1 million finishes over 86,000 event days, and its packed arrays come out at 14 bytes a finish, the same as the real table. Timings are one connection on my laptop, with far more memory than the VM. Limited to the 768 MB the site is allowed, the ordinary rows no longer fit in memory, and reading a day is four times slower than packed.
+[^bench]: The scripts are in [this blog's repo](https://github.com/mgjohnston/mgjohnston.github.io/tree/master/_bench/parkrun-pacers). The dummy data is 21.1 million finishes over 86,000 event days, and its packed arrays come out at 14 bytes a finish, the same as the real table. Timings are one connection.
 [^icon]: The one extra fetch is a 3 kB icon.
