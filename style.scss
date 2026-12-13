@@ -284,6 +284,19 @@ nav {
     }
   }
 
+  // A series' other posts, one small line under the TL;DR.
+  .series {
+    margin: -1.7em 0 2.4em;
+    padding: 0.6em 1.2em;
+    background: lighten($lightGray, 4%);
+    border-radius: 3px;
+    text-align: center;
+    font-size: 0.8em;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: $gray;
+  }
+
   blockquote {
     margin: 1.2em 0;
     border-left: 3px solid $lightGray;

@@ -1,0 +1,26 @@
+== capped at 768 MB, after a restart
+== q1_rows
+tps = 673.429230 (without initial connection time)
+         1.481           0  SELECT position, athlete_id, finish_seconds, age_group, age_grade, achievement
+== q1_packed
+tps = 2527.273730 (without initial connection time)
+         0.393           0  SELECT athlete_ids, finish_seconds, age_groups, age_grades, achievements
+== q2_rows
+tps = 295.726468 (without initial connection time)
+         3.149           0  SELECT parkrun_id, event_date, position, finish_seconds, age_group, age_grade
+== q2_packed
+tps = 150.331218 (without initial connection time)
+         6.405           0  SELECT r.parkrun_id, r.event_date, u.position, u.finish_seconds, u.age_group, u.age_grade
+== q1_rows
+tps = 638.661908 (without initial connection time)
+         1.562           0  SELECT position, athlete_id, finish_seconds, age_group, age_grade, achievement
+== q1_packed
+tps = 2572.729679 (without initial connection time)
+         0.386           0  SELECT athlete_ids, finish_seconds, age_groups, age_grades, achievements
+== q2_rows
+tps = 310.192681 (without initial connection time)
+         2.988           0  SELECT parkrun_id, event_date, position, finish_seconds, age_group, age_grade
+== q2_packed
+tps = 139.682433 (without initial connection time)
+         6.908           0  SELECT r.parkrun_id, r.event_date, u.position, u.finish_seconds, u.age_group, u.age_grade
+483.3MiB / 768MiB

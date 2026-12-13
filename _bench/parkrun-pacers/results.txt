@@ -1,0 +1,170 @@
+Time: 0.257 ms
+Time: 0.325 ms
+ setseed 
+---------
+ 
+(1 row)
+
+Time: 0.965 ms
+Time: 8.955 ms
+Time: 40.056 ms
+Time: 20208.583 ms (00:20.209)
+Time: 4.304 ms
+Time: 61895.172 ms (01:01.895)
+Time: 1156.730 ms (00:01.157)
+Time: 10169.727 ms (00:10.170)
+Time: 8509.444 ms (00:08.509)
+Time: 9.982 ms
+Time: 8.896 ms
+Time: 1.937 ms
+Time: 16264.996 ms (00:16.265)
+Time: 13861.668 ms (00:13.862)
+Time: 31077.466 ms (00:31.077)
+Time: 1021.349 ms (00:01.021)
+Time: 9.534 ms
+Time: 13195.394 ms (00:13.195)
+Time: 373.047 ms
+Pager usage is off.
+ finishes | days  | athletes | median_day 
+----------+-------+----------+------------
+ 21083897 | 86000 |  2251839 |        190
+(1 row)
+
+   relname   | heap_mb | toast_mb | index_mb | total_mb 
+-------------+---------+----------+----------+----------
+ finishes    |  1100.1 |      0.0 |    863.5 |   1963.9
+ results     |   137.0 |    156.9 |    217.4 |    514.2
+ results_lz4 |   140.0 |    147.0 |      1.9 |    291.7
+(3 rows)
+
+   indexrelname   |  mb   
+------------------+-------
+ finishes_athlete | 198.4
+ finishes_pkey    | 665.1
+ results_athletes | 215.5
+ results_pkey     |   1.9
+(4 rows)
+
+  t   |      col       | stored_mb | bare_mb | compressed_days 
+------+----------------+-----------+---------+-----------------
+ pglz | achievements   |      14.0 |    42.2 |           59753
+ pglz | age_grades     |      44.2 |    42.2 |               0
+ pglz | age_groups     |      43.7 |    42.2 |             632
+ pglz | athlete_ids    |      86.2 |    84.3 |               0
+ pglz | finish_seconds |      84.2 |    84.3 |            1366
+ lz4  | achievements   |      20.8 |    42.2 |           58588
+ lz4  | age_grades     |      44.2 |    42.2 |               0
+ lz4  | age_groups     |      40.7 |    42.2 |           56649
+ lz4  | athlete_ids    |      83.8 |    84.3 |           58009
+ lz4  | finish_seconds |      75.9 |    84.3 |           59548
+(10 rows)
+
+ arrays_moved_out | chunks 
+------------------+--------
+           101782 | 119661
+(1 row)
+
+== q1_rows
+latency average = 0.479 ms
+tps = 2087.361017 (without initial connection time)
+         0.477           0  SELECT position, athlete_id, finish_seconds, age_group, age_grade, achievement
+== q1_packed
+latency average = 0.452 ms
+tps = 2213.196790 (without initial connection time)
+         0.449           0  SELECT athlete_ids, finish_seconds, age_groups, age_grades, achievements
+== q1_packed_unnest
+latency average = 0.654 ms
+tps = 1529.153224 (without initial connection time)
+         0.651           0  SELECT u.position, u.athlete_id, u.finish_seconds, u.age_group, u.age_grade, u.achievement
+== q2_rows
+latency average = 0.549 ms
+tps = 1820.281904 (without initial connection time)
+         0.188           0  SELECT athlete_id AS a FROM sample WHERE n = :n 
+         0.359           0  SELECT parkrun_id, event_date, position, finish_seconds, age_group, age_grade
+== q2_packed
+latency average = 5.772 ms
+tps = 173.251619 (without initial connection time)
+         0.251           0  SELECT athlete_id AS a FROM sample WHERE n = :n 
+         5.517           0  SELECT r.parkrun_id, r.event_date, u.position, u.finish_seconds, u.age_group, u.age_grade
+Pager usage is off.
+Timing is on.
+SET
+Time: 0.336 ms
+SET
+Time: 0.405 ms
+== sub-20 finishes: rows
+ count  | round 
+--------+-------
+ 945905 |  1042
+(1 row)
+
+Time: 1299.531 ms (00:01.300)
+ count  | round 
+--------+-------
+ 945905 |  1042
+(1 row)
+
+Time: 1485.708 ms (00:01.486)
+ count  | round 
+--------+-------
+ 945905 |  1042
+(1 row)
+
+Time: 1247.061 ms (00:01.247)
+== sub-20 finishes: packed
+ count  | round 
+--------+-------
+ 945905 |  1042
+(1 row)
+
+Time: 3422.575 ms (00:03.423)
+ count  | round 
+--------+-------
+ 945905 |  1042
+(1 row)
+
+Time: 3453.517 ms (00:03.454)
+ count  | round 
+--------+-------
+ 945905 |  1042
+(1 row)
+
+Time: 3712.332 ms (00:03.712)
+== every finish of 6,000 athletes: rows
+ count  | min 
+--------+-----
+ 138664 | 840
+(1 row)
+
+Time: 481.487 ms
+ count  | min 
+--------+-----
+ 138664 | 840
+(1 row)
+
+Time: 400.855 ms
+ count  | min 
+--------+-----
+ 138664 | 840
+(1 row)
+
+Time: 421.048 ms
+== every finish of 6,000 athletes: packed
+ count  | min 
+--------+-----
+ 138664 | 840
+(1 row)
+
+Time: 10213.575 ms (00:10.214)
+ count  | min 
+--------+-----
+ 138664 | 840
+(1 row)
+
+Time: 9895.320 ms (00:09.895)
+ count  | min 
+--------+-----
+ 138664 | 840
+(1 row)
+
+Time: 10213.208 ms (00:10.213)
