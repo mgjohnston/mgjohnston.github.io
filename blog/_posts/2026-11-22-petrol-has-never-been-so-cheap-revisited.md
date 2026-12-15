@@ -13,6 +13,7 @@ tags: [petrol, inflation, python, claude]
 - The week of 2 March 2026 was the cheapest week for petrol, after inflation, since weekly records began in 2003. On monthly figures February was the cheapest month since January 1992.
 - The petrol wasn't what was cheap. Fuel duty has lost half its value since 2011. Had it kept up with inflation, a litre that week would have cost about 192p, not 132p.
 - A week's average pay bought 568 litres in February, the most in records going back to 2000. An hour on the minimum wage bought 9.3 litres, nearly twice what it bought in 2000.
+- New cars also go further on a litre. In the average new petrol car, a week's pay went about twice as many miles in February as it did in 2000.
 </div>
 
 Six years ago, in the first lockdown, petrol was heading back towards £1 a litre and I [wondered how cheap that really was](/PetrolPrices/). I took the pump price, divided out inflation and found that in pounds of the year 2000, petrol had sat at around 70p a litre for two decades and had just dropped to 60p.[^data]
@@ -39,11 +40,13 @@ What has shrunk is, surprisingly, the tax (in grey). Fuel duty was set at 57.95p
 
 Inflation is one yardstick. Pay is another, and they often aren't in lockstep. So I divided pay by the price of a litre, twice: once for a week of average earnings and once for an hour on the minimum wage.
 
-![Two panels. a: litres of unleaded bought by one week of average UK pay, 2000 to 2026: 405 in January 2000, 325 in April 2012, 507 in May 2020 and a peak of 568 in February 2026. b: litres bought by one hour on the adult minimum wage: 4.8 in January 2000, 4.3 in April 2012, 8.3 in May 2020 and 9.3 in February 2026]({{ site.baseurl }}/images/petrol26-fig4-litres-per-week.png)
+![Three panels. a: litres of unleaded bought by one week of average UK pay, 2000 to 2026: 405 in January 2000, 325 in April 2012, 507 in May 2020 and a peak of 568 in February 2026. b: litres bought by one hour on the adult minimum wage: 4.8 in January 2000, 4.3 in April 2012, 8.3 in May 2020 and 9.3 in February 2026. c: miles that a week of average pay goes in the average new petrol car of each year: 3,195 in January 2000, 3,505 in April 2012, 5,864 in May 2020 and 6,570 in February 2026, dashed after 2020]({{ site.baseurl }}/images/petrol26-fig4-litres-per-week.png)
 
-A week's average pay bought 405 litres in January 2000, 507 in lockdown and 568 in February 2026, the most in the whole series. The minimum wage has moved further: an hour on it bought 4.8 litres in 2000 and 9.3 in February. Since 2000 petrol has gone up 1.7 times, average pay 2.4 times and the minimum wage 3.4 times.[^mpg]
+A week's average pay bought 405 litres in January 2000, 507 in lockdown and 568 in February 2026, the most in the whole series. The minimum wage has moved further: an hour on it bought 4.8 litres in 2000 and 9.3 in February. Since 2000 petrol has gone up 1.7 times, average pay 2.4 times and the minimum wage 3.4 times.
 
-[^mpg]: A friend pointed out that this chart could also allow for the average car going further on a litre than it did in 2000. I haven't adjusted for that. In miles per pay packet the gain would be bigger still.
+A friend pointed out that a litre also goes further than it used to. On the official tests, the average new petrol car did 35.9 miles to the gallon in 2000 and 52.6 in 2020.[^mpg] Panel c turns the litres of panel a into miles. A week's average pay went about 3,200 miles in a new petrol car in January 2000 and about 6,570 in February 2026. That's 1.4 times the litres and twice the miles.
+
+[^mpg]: The Department for Transport's table ENV0103 in its [fuel consumption tables](https://www.gov.uk/government/statistical-data-sets/env01-fuel-consumption): the average for new petrol cars registered in Great Britain each year, not counting hybrids. These are laboratory test figures, and cars use more fuel than that on the road. The table stops at 2020, so the dashed part of panel c uses the 2020 figure. It's also new cars only. The average car on the road is older and uses more.
 
 [^data]: Weekly prices are from the Department for Energy Security and Net Zero's [weekly road fuel prices](https://www.gov.uk/government/statistics/weekly-road-fuel-prices), to the week of 7 December 2026. Inflation is published to October 2026, so Claude carried November and December forward at the latest annual rate (4.2% for RPI). Months before June 2003 are from the same department's monthly table, and pay is the ONS average weekly earnings series (total pay). The minimum wage is the adult main rate, which became the National Living Wage in 2016; the age it applies from has come down from 25 to 21 since.
 
