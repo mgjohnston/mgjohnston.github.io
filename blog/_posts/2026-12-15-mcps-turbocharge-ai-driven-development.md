@@ -108,5 +108,5 @@ Writing the code with Claude was the first step. Letting it check its own work i
 It's also been enormous fun! Twenty stacks have run on that one VM, all built this way, and fourteen are on it now: the run training tracker I wanted in the first place, [a coffee-shop map](/visualising-data-science/), a few MCPs, [parkrun pacers](/how-parkrun-pacers-is-built/), and the racing cars I'll write up next. None of them needed more than one secret set in GitHub.
 
 [^local]: As in the [r/ProgrammerHumor exchange](https://www.reddit.com/r/ProgrammerHumor/comments/1f49gqx/withaieveryonewillbeaprogrammer/) ([archived](https://web.archive.org/web/20250516162240/https://www.reddit.com/r/ProgrammerHumor/comments/1f49gqx/withaieveryonewillbeaprogrammer/)): "anyone can be an engineer now", "i literally built something in minutes", "show me", `http://localhost:3000/`.
-[^vadim]: Thanks to Vadim, who built it.
+[^vadim]: Thanks to Vadim Baranovsky, who built it.
 [^vm]: A [VPS from up-network.ch](https://up-network.ch/services/vps-hosting), with two cores and 4 GB of memory.
