@@ -67,21 +67,6 @@ For why, every missed unit gets one cause. The causes are checked in a fixed ord
 5. Demand: it sold more than usual.
 6. Unknown: none of the above.
 
-With made-up numbers again, ten missed units might come out like this:
-
-```text
-10 units missed: one product, one store, one week
-
-stock loss ##     2   written off after a count
-supply     #####  5   the DC had none to send
-timing     #      1   the delivery was a day late
-allocation #      1   the store's forecast was too low
-demand     #      1   it sold more than usual
-unknown           0
-```
-
-The rows always add up to the units missed, so nothing is counted twice and nothing is left out.
-
 ## How it handles the lag
 
 For each missed day, the tool finds the allocation run that should have stocked the shelf for that day. That's the store's latest run whose delivery was due before the day. It reads what the DC had at that run, not what it has today. In the example above, it reads Monday's run, finds the DC had none to send, and Friday's missed sales come back as supply.
@@ -94,18 +79,37 @@ It also reads supply across the whole run of empty days. If a DC shortage starte
 
 There are two ways to use the tool: an interactive web app, and Claude. Both call the same Python function over the same tables, which are rebuilt every Monday. The Claude route only trims the result so it's shorter to read.
 
+Adam drew the idea on a slide in September, when he rebuilt the pricing tool this way. Back then, Claude worked out its own price elasticity on the fly, which was slow and gave different answers in different sessions. The pricing tool was deterministic and checked by data science, but clunky to use. This is his slide, redrawn as text:
+
 ```text
-  web app (click)        Claude (ask)
-         |                    |
-         |             MCP tool call
-         |                    |
-         +---------+----------+
-                   |
-          one Python function
-                   |
-    tables rebuilt every Monday:
-    forecast, missed sales, causes
+BEFORE
+
+         competitor prices
+           /           \
+    raw tables      cleaned prices,
+    (prices,        elasticity,
+     stock)         sales
+        |               |
+     Claude        pricing tool
+
+Claude has no pricing science
+and does its own thing
+
+AFTER
+
+         competitor prices
+                |
+       shared pricing core
+    (all the pricing science)
+           /         \
+      API call     API call
+         /             \
+     Claude        pricing tool
+
+Claude shares the same pricing science
 ```
+
+The availability tool is the third one built like this, after pricing and marketing. For Claude, the API call is an MCP tool call.
 
 So, it's the same answer for everyone, every time, whether they click or ask. The tool's own description tells Claude to use it for these questions and not to write SQL, because SQL written on the spot won't reproduce the forecast or the causes. When Claude has used it, the answer says so, which is how people know they're looking at the data science team's numbers and not a fresh guess.
 
@@ -120,8 +124,6 @@ This is Adam's own before and after, adapted from the email he sent when it laun
 | Consistency | Answers varied by session and by wording | Always the same figures as the web app |
 
 In its first three weeks, 33 people used it through Claude, making 624 calls.[^others] The busiest day was the Monday of the trade meeting, when 14 people used it.
-
-![Bar chart of the number of people using the availability tool through Claude each day from 26 November to 15 December 2026. Between 1 and 7 people a day in the first week, 9 on the day of the launch email on 4 December, a peak of 14 on Monday 7 December, and 11 on Monday 14 December. Weekend days are mostly 1]({{ site.baseurl }}/images/availability-tool-people-per-day.png)
 
 It got into the weekly routine quickly. Three days after Adam's launch email, the Monday trade meeting deck had a slide on lost sales that gave its source as the "Data Science availability model". The notes from our daily trade call now track the top ten products by missed sales, and when each one is due back.
 
