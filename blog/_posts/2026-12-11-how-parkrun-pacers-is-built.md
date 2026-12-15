@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Code golf for parkrun pacers: 21 million results, one round trip a page"
-date: 2026-12-10 12:10:00 +0000
+date: 2026-12-11 12:10:00 +0000
 categories: [ai]
 tags: [parkrun, flask, postgres, performance, claude, deployment]
 ---

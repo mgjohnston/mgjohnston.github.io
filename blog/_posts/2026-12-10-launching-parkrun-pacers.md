@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Launching parkrun pacers: Facebook, Reddit and WhatsApp"
-date: 2026-12-11 12:20:00 +0000
+date: 2026-12-10 12:20:00 +0000
 categories: [running]
 tags: [parkrun, analytics, reddit, facebook, launch]
 ---

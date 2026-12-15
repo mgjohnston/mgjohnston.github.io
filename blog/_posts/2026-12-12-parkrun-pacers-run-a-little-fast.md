@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Parkrun pacers prefer to run a little fast"
-date: 2026-12-09 
+date: 2026-12-12
 categories: [running]
 tags: [running, parkrun, statistics, data]
 ---
