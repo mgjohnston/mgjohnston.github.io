@@ -21,7 +21,7 @@ I like exploring data by looking at it. My team are very used to me hand-drawing
 
 Our new-store property model at Jollyes was the first use case. It predicts revenue for a proposed site from footfall, catchment and competition features (the footfall score is the one from the [embeddings post](/embeddings-llm-best-kept-secret/)). For a long time its output was a number per site: the property team got a spreadsheet that said *Bedford: 0.81*.
 
-Then we moved to a more geospatial model, so spending the effort on building a map felt worthwhile to see the results. At the same time, I got Claude to build diagnostic maps for every LASSO run. Click a location and you see the catchment the model has drawn around it, where it thinks the customers come from, and which features are pushing the prediction up or down.
+Then we moved to a more geospatial model, so spending the effort on building a map felt worthwhile to see the results. At the same time, I got Claude to build diagnostic maps for every leave-one-out run (where you leave one out each time to check the error). Click a location and you see the catchment the model has drawn around it, where it thinks the customers come from, and which features are pushing the prediction up or down.
 
 The first thing I did was look up my childhood home. Looking at where we think revenue will flow is still (for now) an intuitive human exercise. I knew from experience that the Cannon Lane ring road is not one to be taken lightly. Moreover, no one is going to drive across from High Brooms to the Tonbridge retail park. The road is big on the map, but it's congested, and they would all shop in Tunbridge Wells. Seeing this allowed us to rapidly build and test new push and pull features.
 
@@ -72,4 +72,4 @@ It's also really fun. Data is fascinating, and always much more fun visualised.
 
 The coffee model is only a dummy, but do [have a click around](https://coffee.matthew-johnston.com) and see whether you agree with it where you grew up!
 
-[^lcf]: The survey isn't worthless. It's the only input in pounds, which matters for a revenue question rather than a count question. But it was where they lived, not where they spent.
+[^lcf]: The survey isn't worthless. It's the only input in pounds, which matters for a revenue question rather than a count question. But it records where households live, not where they spend.
