@@ -15,3 +15,16 @@ layout: default
 
   {% include disqus.html %}
 </article>
+
+<script>
+  // Tap or click a chart to open the full-size image, which a phone can then zoom
+  document.querySelectorAll('.entry img').forEach(function (img) {
+    if (img.closest('a')) return;
+    var a = document.createElement('a');
+    a.href = img.currentSrc || img.src;
+    a.className = 'zoomable';
+    a.title = 'Open full size';
+    img.parentNode.insertBefore(a, img);
+    a.appendChild(img);
+  });
+</script>

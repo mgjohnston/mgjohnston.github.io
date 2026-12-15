@@ -41,7 +41,9 @@ Inflation is one yardstick. Pay is another, and they often aren't in lockstep. S
 
 ![Two panels. a: litres of unleaded bought by one week of average UK pay, 2000 to 2026: 405 in January 2000, 325 in April 2012, 507 in May 2020 and a peak of 568 in February 2026. b: litres bought by one hour on the adult minimum wage: 4.8 in January 2000, 4.3 in April 2012, 8.3 in May 2020 and 9.3 in February 2026]({{ site.baseurl }}/images/petrol26-fig4-litres-per-week.png)
 
-A week's average pay bought 405 litres in January 2000, 507 in lockdown and 568 in February 2026, the most in the whole series. The minimum wage has moved further: an hour on it bought 4.8 litres in 2000 and 9.3 in February. Since 2000 petrol has gone up 1.7 times, average pay 2.4 times and the minimum wage 3.4 times.
+A week's average pay bought 405 litres in January 2000, 507 in lockdown and 568 in February 2026, the most in the whole series. The minimum wage has moved further: an hour on it bought 4.8 litres in 2000 and 9.3 in February. Since 2000 petrol has gone up 1.7 times, average pay 2.4 times and the minimum wage 3.4 times.[^mpg]
+
+[^mpg]: A friend pointed out that this chart could also allow for the average car going further on a litre than it did in 2000. I haven't adjusted for that. In miles per pay packet the gain would be bigger still.
 
 [^data]: Weekly prices are from the Department for Energy Security and Net Zero's [weekly road fuel prices](https://www.gov.uk/government/statistics/weekly-road-fuel-prices), to the week of 7 December 2026. Inflation is published to October 2026, so Claude carried November and December forward at the latest annual rate (4.2% for RPI). Months before June 2003 are from the same department's monthly table, and pay is the ONS average weekly earnings series (total pay). The minimum wage is the adult main rate, which became the National Living Wage in 2016; the age it applies from has come down from 25 to 21 since.
 

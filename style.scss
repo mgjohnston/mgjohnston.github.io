@@ -111,6 +111,11 @@ img {
   max-width: 100%;
 }
 
+// Post images are wrapped in a link to the full-size file (see _layouts/post.html)
+a.zoomable {
+  cursor: zoom-in;
+}
+
 th {
   padding: 5px;
 }
