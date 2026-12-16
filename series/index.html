@@ -1,0 +1,14 @@
+---
+layout: page
+title: Series
+permalink: /series/
+description: "Posts by Matthew Johnston that belong together: AI at Jollyes, parkrun pacers, petrol prices, 5k a day and country wines."
+---
+<div class="series-index">
+{% for s in site.data.series %}
+  {% assign sp = site.pages | where: "series", s[0] | first %}
+  {% assign parts = site.posts | where: "series", s[0] %}
+  <h2><a href="{{ site.baseurl }}{{ s[1].url }}">{{ s[1].name }}</a></h2>
+  <p>{{ sp.description }} <span class="count">{{ parts.size }} posts</span></p>
+{% endfor %}
+</div>

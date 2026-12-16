@@ -327,6 +327,30 @@ nav {
   }
 }
 
+// Series pages (_layouts/series.html) and the series index (series/index.html)
+.series-page {
+  margin-bottom: 1em;
+  padding-bottom: 1em;
+  border-bottom: 1px solid $lightGray;
+}
+
+.series-more,
+.series-index .count {
+  font-family: $helveticaNeue;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: $gray;
+}
+
+.series-more {
+  margin: 2em 0;
+}
+
+.series-index h2 {
+  margin-bottom: 0;
+}
+
 // Series name after the date in the post list; filters the list to that series
 .series-chip {
   font-family: $helveticaNeue;

@@ -1,0 +1,21 @@
+{%- comment -%}
+  One post in a list (home page, series pages): title, date, series chips, excerpt.
+  Pass the post as include.post. On a series page, that series' own chip is left out.
+{%- endcomment -%}
+{%- assign post = include.post -%}
+{%- assign series = post.series | join: ',' | split: ',' -%}
+<article class="post" data-cats="{{ post.categories | join: ' ' }}">
+
+  <h2 class="post-title"><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h2>
+
+  <div class="date">
+    {{ post.date | date: "%B %e, %Y" }}
+    {%- for slug in series %}{% if slug == page.series %}{% continue %}{% endif %} · <a class="series-chip" href="{{ site.baseurl }}{{ site.data.series[slug].url }}">{{ site.data.series[slug].name | default: slug }}</a>{% endfor %}
+  </div>
+
+  <div class="entry">
+    {{ post.excerpt }}
+  </div>
+
+  <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
+</article>

@@ -1,0 +1,23 @@
+---
+layout: default
+---
+{%- comment -%}
+  A series page: its introduction (the page's own content), then every post in the
+  series, newest first, in the same format as the home page.
+{%- endcomment -%}
+<article class="page series-page">
+  <h1>{{ page.title }}</h1>
+
+  <div class="entry">
+    {{ content }}
+  </div>
+</article>
+
+{% assign parts = site.posts | where: "series", page.series %}
+<div class="posts">
+  {% for post in parts %}
+    {% include post-item.html post=post %}
+  {% endfor %}
+</div>
+
+<p class="series-more"><a href="{{ site.baseurl }}/series/">All series</a> · <a href="{{ site.baseurl }}/">All posts</a></p>

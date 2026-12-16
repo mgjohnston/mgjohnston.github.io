@@ -8,58 +8,35 @@ layout: default
   <a href="#data" data-cat="data">Data &amp; stats</a>
   <a href="#running" data-cat="running">Running</a>
   <a href="#other" data-cat="other">Other</a>
-  <a class="series-filter" hidden></a>
 </div>
 
 <div class="posts">
   {% for post in site.categories.blog %}
-    {% assign series = post.series | join: ',' | split: ',' %}
-    <article class="post" data-cats="{{ post.categories | join: ' ' }}" data-series="{{ series | join: ' ' }}">
-
-      <h2 class="post-title"><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h2>
-
-      <div class="date">
-        {{ post.date | date: "%B %e, %Y" }}
-        {%- for slug in series %} · <a class="series-chip" href="#{{ slug }}">{{ site.data.series[slug] | default: slug }}</a>{% endfor %}
-      </div>
-
-      <div class="entry">
-        {{ post.excerpt }}
-      </div>
-
-      <a href="{{ site.baseurl }}{{ post.url }}" class="read-more">Read More</a>
-    </article>
+    {% include post-item.html post=post %}
   {% endfor %}
 </div>
 
 <script>
-  // Filter the list by category or series; the hash (/#ai, /#parkrun-pacers) keeps the
-  // choice linkable and survives Back. "Other" is every post in none of the named
-  // categories (brewing, science, charity). A series shows as an extra item in the bar.
+  // Filter the list by category; the hash (/#ai) keeps the choice linkable and survives Back.
+  // "Other" is every post in none of the named categories (brewing, science, charity).
   var main = ['ai', 'data', 'running'];
   var bar = document.querySelector('.filter');
-  var extra = bar.querySelector('.series-filter');
-  function filterPosts(e) {
+  // Old series links (/#parkrun-pacers) go to the series page
+  var seriesPages = { {% for s in site.data.series %}"{{ s[0] }}": "{{ site.baseurl }}{{ s[1].url }}"{% unless forloop.last %}, {% endunless %}{% endfor %} };
+  function filterPosts() {
     var key = decodeURIComponent(location.hash.slice(1));
-    var sel = '[href="#' + CSS.escape(key) + '"]';
-    var isCat = !!bar.querySelector('a[data-cat]' + sel);
-    var chip = document.querySelector('.series-chip' + sel);
-    if (!isCat && !chip) { key = 'all'; isCat = true; }
+    if (seriesPages[key]) { location.replace(seriesPages[key]); return; }
+    if (!bar.querySelector('a[data-cat="' + CSS.escape(key) + '"]')) key = 'all';
     document.querySelectorAll('.posts .post').forEach(function (p) {
       var cats = p.dataset.cats.split(' ');
-      var show = !isCat ? p.dataset.series.split(' ').indexOf(key) >= 0
-        : key === 'all' ? true
+      var show = key === 'all' ? true
         : key === 'other' ? !main.some(function (c) { return cats.indexOf(c) >= 0; })
         : cats.indexOf(key) >= 0;
       p.hidden = !show;
     });
-    extra.hidden = isCat;
-    if (!isCat) { extra.textContent = chip.textContent; extra.href = '#' + key; }
     bar.querySelectorAll('a').forEach(function (a) {
-      a.classList.toggle('active', isCat ? a.dataset.cat === key : a === extra);
+      a.classList.toggle('active', a.dataset.cat === key);
     });
-    // A chip clicked further down the page: bring the shortened list back into view
-    if (e && !isCat) bar.scrollIntoView();
   }
   bar.hidden = false;
   window.addEventListener('hashchange', filterPosts);
