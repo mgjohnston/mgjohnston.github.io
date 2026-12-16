@@ -2,6 +2,7 @@
 # Each post in a series also sets `series_label:` (its short name in the series line)
 # and puts {% include series.html %} where the line should appear.
 jollyes-ai: AI at Jollyes
+deterministic-mcp: Deterministic MCPs
 parkrun-pacers: parkrun pacers
 petrol: Petrol prices
 5k-a-day: 5k a day
