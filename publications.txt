@@ -1,0 +1,28 @@
+---
+layout: null
+permalink: /publications.txt
+---
+{%- comment -%}
+  Papers, preprints and code, then talks and posters, as plain text in one file, newest
+  first. The same split as publications.md. _includes/plaintext-publication.html writes each one.
+{%- endcomment -%}
+{{ site.name }}: papers, talks and posters as plain text
+{{ site.url }}/publications/
+The blog posts are at {{ site.url }}/blog.txt
+
+Newest first. Papers, preprints and code come first, each with its abstract, then talks and posters.
+
+
+PAPERS, PREPRINTS AND CODE
+{% for pub in site.categories.publication -%}
+{%- unless pub.work-type == 'poster' or pub.work-type == 'oral' -%}
+{% include plaintext-publication.html pub=pub %}
+{% endunless -%}
+{%- endfor %}
+
+TALKS AND POSTERS
+{% for pub in site.categories.publication -%}
+{%- if pub.work-type == 'poster' or pub.work-type == 'oral' -%}
+{% include plaintext-publication.html pub=pub %}
+{% endif -%}
+{%- endfor %}

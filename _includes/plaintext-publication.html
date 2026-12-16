@@ -1,0 +1,32 @@
+{%- comment -%}
+  One publication as plain text, for publications.txt. Pass the post as include.pub.
+  Its heading gives the kind (from work-type; a Zenodo record counts as code), year,
+  venue, authors and links, then the abstract if there is one.
+{%- endcomment -%}
+{%- assign pub = include.pub -%}
+{%- assign kind = 'Paper' -%}
+{%- if pub.work-type == 'preprint' -%}{%- assign kind = 'Preprint' -%}{%- endif -%}
+{%- if pub.work-type == 'poster' -%}{%- assign kind = 'Poster' -%}{%- endif -%}
+{%- if pub.work-type == 'oral' -%}{%- assign kind = 'Talk' -%}{%- endif -%}
+{%- if pub.ref-journal == 'Zenodo' -%}{%- assign kind = 'Code' -%}{%- endif -%}
+{%- capture body -%}{% include plaintext.html html=pub.content %}{%- endcapture -%}
+{%- assign body = body | strip %}
+================================================================================
+{{ pub.ref-title }}
+{{ kind }} | {{ pub.ref-year }} | {{ pub.ref-journal }}{% if pub.ref-vol and pub.ref-vol != 'NA' and pub.ref-vol != '' %} {{ pub.ref-vol }}{% endif %}
+{{ pub.ref-authors | markdownify | strip_html | strip }}
+{%- if pub.ref-doi and pub.ref-doi != 'NA' and pub.ref-doi != '' %}
+DOI: https://doi.org/{{ pub.ref-doi }}
+{%- endif -%}
+{%- if pub.preprint-doi and pub.preprint-doi != 'NA' and pub.preprint-doi != '' %}
+Preprint: https://doi.org/{{ pub.preprint-doi }}
+{%- endif -%}
+{%- if pub.pdf-link and pub.pdf-link != '' %}
+Download: {{ site.url }}/{{ pub.pdf-link }}
+{%- endif %}
+Page: {{ site.url }}{{ pub.url }}
+================================================================================
+{%- unless body == '' or body == 'No abstract' %}
+
+{{ body }}
+{%- endunless %}

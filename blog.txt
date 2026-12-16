@@ -8,6 +8,7 @@ permalink: /blog.txt
 {%- endcomment -%}
 {{ site.name }}: every blog post as plain text
 {{ site.url }}/
+Papers, talks and posters are at {{ site.url }}/publications.txt
 
 {{ site.categories.blog.size }} posts, newest first. Each image is replaced by "IMAGE:" and its alt text, and each code block or text diagram by "CODE:" and a description. A link's address follows its text in brackets.
 {% for post in site.categories.blog %}
