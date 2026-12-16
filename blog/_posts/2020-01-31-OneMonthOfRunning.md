@@ -32,9 +32,9 @@ The headline numbers from Strava:
 | 10 | 10 Jan | 5.08 | 5:00 | 27:59 | |
 | 11 | 11 Jan | 5.07 | 4:47 | 26:50 | Parkrun |
 | 12 | 12 Jan | 5.13 | 5:41 | 30:09 | |
-| 13 | 13 Jan | 5.82 | — | — | No GPS |
-| 14 | 14 Jan | 5.10 | — | — | No GPS |
-| 15 | 15 Jan | 5.00 | — | — | No GPS |
+| 13 | 13 Jan | 5.82 | - | - | No GPS |
+| 14 | 14 Jan | 5.10 | - | - | No GPS |
+| 15 | 15 Jan | 5.00 | - | - | No GPS |
 | 16 | 16 Jan | 6.65 | 4:54 | 28:34 | |
 | 17 | 17 Jan | 5.58 | 5:14 | 28:26 | |
 | 18 | 18 Jan | 5.00 | 4:37 | 25:21 | Parkrun PB |
@@ -44,12 +44,12 @@ The headline numbers from Strava:
 | 22 | 22 Jan | 5.16 | 5:33 | 30:16 | |
 | 23 | 23 Jan | 5.66 | 5:06 | 30:59 | |
 | 24 | 24 Jan | 5.44 | 4:42 | 27:26 | |
-| 25 | 25 Jan | — | — | — | Lacrosse Game |
+| 25 | 25 Jan | - | - | - | Lacrosse Game |
 | 26 | 26 Jan | 5.22 | 5:19 | 28:55 | |
 | 27 | 27 Jan | 5.05 | 5:27 | 29:51 | |
 | 28 | 28 Jan | 5.51 | 5:20 | 28:19 | |
 | 29 | 29 Jan | 5.24 | 5:24 | 28:43 | |
 | 30 | 30 Jan | 5.20 | 5:36 | 28:52 | |
-| 31 | 31 Jan | — | — | — | Beach, Fri eve |
+| 31 | 31 Jan | - | - | - | Beach, Fri eve |
 
 Onto February.

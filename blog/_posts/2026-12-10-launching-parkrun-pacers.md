@@ -71,7 +71,7 @@ There's also a new page for [where pacers are likely next](https://parkrun-pacer
 
 Both a Facebook comment and the journeys made me change the "Ranking" page to a "Pacers" page. The only difference is the ordering, which is now by number of pacing events and PBs made. The original ranking was perhaps ambiguous that it was about pacers, and didn't celebrate volunteers in the way I wanted. The new way does, and it's now the most popular journey, as I expected.
 
-The insights page, the subject of the whole [first post](/parkrun-pacers-run-a-little-fast/), was not popular at all – and only seen by 8% of visits.
+The insights page, the subject of the whole [first post](/parkrun-pacers-run-a-little-fast/), was not popular at all - and only seen by 8% of visits.
 
 ## Crawlers
 

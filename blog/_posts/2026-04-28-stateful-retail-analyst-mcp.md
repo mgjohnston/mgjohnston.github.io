@@ -79,7 +79,7 @@ Consequently, the gated commands introduce context on-demand and on the topics w
 |---|---|---|---|
 | Connector registration | Tool names + descriptions | ~300 tokens | Once, when connector enabled |
 | `about()` | Fiscal calendar, join graph, business-wide context | ~6k tokens | Once per session |
-| `describe_table(X)` | One table's schema, examples, warnings, patterns | ~1–2k tokens | Only when that table is needed |
+| `describe_table(X)` | One table's schema, examples, warnings, patterns | ~1-2k tokens | Only when that table is needed |
 
 
 **This matters for more than tokens and context, but attention**. Every irrelevant warning loaded into context is a distractor competing for model reasoning capacity:

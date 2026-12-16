@@ -12,8 +12,8 @@ Five and a half years after the [first month of 5k a day](/OneMonthOfRunning/), 
 
 The big difference between 2020-me and 2025-me was starting Parkrun again in May 2024. This meant Day 1 in 2025 was accidental and a ~30 min trot, whereas Day 1 in 2020 was a very tough 35-minute 5k. The streak threw up two parkrun PBs:
 
-- **9 Aug — Bedgebury Pinetum, 24:35** — my first ever sub-25 parkrun (and 25th parkrun overall)
-- **23 Aug — Portobello, Edinburgh, 24:05** — knocked another 30 seconds off two weeks later on parkrun tourism (Strava says 23 something!)
+- **9 Aug - Bedgebury Pinetum, 24:35** - my first ever sub-25 parkrun (and 25th parkrun overall)
+- **23 Aug - Portobello, Edinburgh, 24:05** - knocked another 30 seconds off two weeks later on parkrun tourism (Strava says 23 something!)
 
 | Month | 5k+ runs | Total km | Best parkrun |
 |---|---|---|---|

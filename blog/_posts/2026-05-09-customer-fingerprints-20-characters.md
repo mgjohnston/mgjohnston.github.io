@@ -42,7 +42,7 @@ The infrastructure cost is roughly the same as my [stateful MCP server for retai
 
 ## Part 1 - A customer in 20 characters
 
-A customer fingerprint is a variable-length string of base62 characters, 5 + 3·N where N is the number of category entries (0–5):
+A customer fingerprint is a variable-length string of base62 characters, 5 + 3·N where N is the number of category entries (0-5):
 
 ```
 S J E W  X1Y1T1  X2Y2T2  X3Y3T3  X4Y4T4  X5Y5T5  K

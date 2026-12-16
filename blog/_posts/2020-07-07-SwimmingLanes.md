@@ -25,7 +25,7 @@ Summing these together: 1/5(2&#215;2&#215;1/3 + 2&#215;3&#215;2/3 + 1&#215;3 + 2
 
 It’s summertime and my local swimming pool, which has exactly five swimming lanes (and no general swim area), may be opening in the coming weeks. It remains unclear what social distancing practices will be required, but it’s quite possible that swimmers will not be allowed to occupy adjacent lanes.
 
-Under these guidelines, the pool could accommodate at most three swimmers — one each in the first, third and fifth lanes.
+Under these guidelines, the pool could accommodate at most three swimmers - one each in the first, third and fifth lanes.
 
 Suppose a queue of swimmers arrives at the pool when it opens at 9 a.m. One at a time, each person randomly picks a lane from among the lanes that are available (i.e., the lane has no swimmer already and is not adjacent to any lanes with swimmers), until no more lanes are available.
 

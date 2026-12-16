@@ -22,7 +22,7 @@ series_label: "statistics"
 
 {% include series.html %}
 
-I was solo this week at parkrun and my legs were tired from a mid-week run, so I was going to trot round before [Mill Road Fair](https://www.millroadwinterfair.org/). As I arrived, I saw it was a pacing week with some bibs left over, I chose an easy 32 for my first attempt – believing having a few minutes in hand (a new favourite Claudism) would make my pacing better – over my other option of 29.
+I was solo this week at parkrun and my legs were tired from a mid-week run, so I was going to trot round before [Mill Road Fair](https://www.millroadwinterfair.org/). As I arrived, I saw it was a pacing week with some bibs left over, I chose an easy 32 for my first attempt - believing having a few minutes in hand (a new favourite Claudism) would make my pacing better - over my other option of 29.
 
 I was pleased with my result: four seconds early; and then wondered was that any good? parkrun publishes every result, and lists that week's volunteers with their roles, so you can see who paced and what they ran (very important for the parkrun awards!). So, I built [parkrun pacers](https://parkrun-pacers.matthew-johnston.com/?utm_source=blog) over the next few days.[^series]
 
@@ -82,7 +82,7 @@ The working behind all of these is on the [insights page](https://parkrun-pacers
 
 ## Closing
 
-I found pacing a really fun new challenge – instead of chasing a PB, I was focussed on hitting 6:22 mins/km (and then readjusting). Moreover, parkrun relies on volunteers, so do give it a go: you can [look here for the next paced event](https://parkrun-pacers.matthew-johnston.com/pacing?utm_source=blog). Also don’t forget they are all volunteers, and there’s many reasons to miss a time from helping along someone struggling for their PB to slipping in the mud.
+I found pacing a really fun new challenge - instead of chasing a PB, I was focussed on hitting 6:22 mins/km (and then readjusting). Moreover, parkrun relies on volunteers, so do give it a go: you can [look here for the next paced event](https://parkrun-pacers.matthew-johnston.com/pacing?utm_source=blog). Also don’t forget they are all volunteers, and there’s many reasons to miss a time from helping along someone struggling for their PB to slipping in the mud.
 
 If you’re a pacer [look yourself up](https://parkrun-pacers.matthew-johnston.com/?utm_source=blog) and drop me an email with any feedback!
 
@@ -91,4 +91,4 @@ If you’re a pacer [look yourself up](https://parkrun-pacers.matthew-johnston.c
 [^once]: Nearly half of them (11,225, or 48%) paced just once in the two years. At the other end, 1,824 pacers (8%) paced ten times or more and ran 39% of all the pacing runs between them. The most is 93.
 [^chi]: It comes out at one in 10<sup>769</sup>. That test treats every run as independent, though, and the same pacers and parkruns turn up again and again. Counting each pacer once (were they more often early or late?) it's 8,819 early to 5,021 late, about one in 10<sup>228</sup>. Counting each parkrun once, 430 had more early runs than late and 91 the other way round, about one in 10<sup>49</sup>. And on my Saturday alone, where nobody appears twice, 322 of 504 were early (64%), about one in two billion.
 [^tocheck]: Is that more PBs than you'd expect by chance? Over the last twelve weeks, 14.4% of finishers in the minute under a pacer's time set a PB. Finishers in the same minutes with no pacer just ahead of them managed 13.6%. That's about 6% more PBs, or roughly 130 extra a week.
-[^inhand]: Time in hand is the Claude term and I now can’t see a better one – the woes of AI. It is the pacer's best non-pacing time at that event in the two years before, against the time they paced.
+[^inhand]: Time in hand is the Claude term and I now can’t see a better one - the woes of AI. It is the pacer's best non-pacing time at that event in the two years before, against the time they paced.
