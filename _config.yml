@@ -73,7 +73,9 @@ plugins:
 # anything without one falls back to the profile photo below.
 lang: en_GB
 logo: /images/profile.jpg
-author: Matthew Johnston
+author:
+  name: Matthew Johnston
+  url: https://matthew-johnston.com/about/
 social:
   name: Matthew Johnston
   links:

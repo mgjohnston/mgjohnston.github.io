@@ -201,6 +201,16 @@ th {
 }
 
 .site-name {
+  line-height: 1.7;
+
+  a {
+    color: inherit;
+  }
+
+  @include mobile {
+    line-height: 1.4;
+  }
+
   margin: 0;
   color: $darkGray;
   cursor: pointer;
@@ -305,6 +315,15 @@ nav {
       color: $blue;
       border-bottom-color: $blue;
     }
+  }
+}
+
+// Post titles in the home list are h2 (the site name is the page's h1) but look like h1
+.post-title {
+  font-size: 30px;
+
+  a {
+    color: inherit;
   }
 }
 
