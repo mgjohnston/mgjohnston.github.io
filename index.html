@@ -2,9 +2,16 @@
 layout: default
 ---
 
+<div class="filter" hidden>
+  <a href="#all" data-cat="all">All</a>
+  <a href="#ai" data-cat="ai">AI</a>
+  <a href="#coding" data-cat="coding">Coding</a>
+  <a href="#running" data-cat="running">Running</a>
+</div>
+
 <div class="posts">
   {% for post in site.categories.blog %}
-    <article class="post">
+    <article class="post" data-cats="{{ post.categories | join: ' ' }}">
 
       <h1><a href="{{ site.baseurl }}{{ post.url }}">{{ post.title }}</a></h1>
 
@@ -20,3 +27,20 @@ layout: default
     </article>
   {% endfor %}
 </div>
+
+<script>
+  // Filter the list by category; the hash (/#ai) keeps the choice linkable and survives Back
+  function filterPosts() {
+    var cat = location.hash.slice(1);
+    if (!document.querySelector('.filter a[data-cat="' + cat + '"]')) cat = 'all';
+    document.querySelectorAll('.posts .post').forEach(function (p) {
+      p.hidden = cat !== 'all' && p.dataset.cats.split(' ').indexOf(cat) < 0;
+    });
+    document.querySelectorAll('.filter a').forEach(function (a) {
+      a.classList.toggle('active', a.dataset.cat === cat);
+    });
+  }
+  document.querySelector('.filter').hidden = false;
+  window.addEventListener('hashchange', filterPosts);
+  filterPosts();
+</script>

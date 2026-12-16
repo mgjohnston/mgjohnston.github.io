@@ -251,6 +251,39 @@ nav {
 // .main
 //
 
+// Category filter above the post list (index.html); hidden until its script runs
+.filter {
+  margin: -20px 0 10px;
+  font-family: $helveticaNeue;
+  font-size: 15px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+
+  &[hidden] {
+    display: none;
+  }
+
+  a {
+    margin-right: 18px;
+    padding-bottom: 2px;
+    color: $gray;
+    border-bottom: 2px solid transparent;
+
+    &:hover {
+      color: $darkGray;
+    }
+
+    &.active {
+      color: $blue;
+      border-bottom-color: $blue;
+    }
+  }
+}
+
+.posts > .post[hidden] {
+  display: none;
+}
+
 .posts > .post {
   padding-bottom: 2em;
   border-bottom: 1px solid $lightGray;
