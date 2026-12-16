@@ -68,6 +68,7 @@ plugins:
   - jekyll-sitemap # Create a sitemap using the official Jekyll sitemap gem
   - jekyll-feed # Create an Atom feed using the official Jekyll feed gem
   - jekyll-seo-tag # Description, Open Graph and Twitter tags for link preview cards
+  - jekyll-redirect-from # redirect_from: in front matter keeps old addresses working
 
 # Link previews (jekyll-seo-tag). A post's `image:` front matter picks its card picture;
 # anything without one falls back to the profile photo below.
