@@ -173,7 +173,8 @@
 {%- assign notes = nl | append: 'Notes:' | append: nl | append: '<div class="footnotes"' -%}
 {%- assign c = c | replace: '<br', brk | replace: '<div class="footnotes"', notes -%}
 {%- assign c = c | remove: '&#8617;' | remove: '&#xfe0e;' | strip_html -%}
-{%- assign c = c | replace: '&nbsp;', ' ' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' -%}
+{%- comment -%} kramdown writes a real no-break space before a footnote's return arrow and in an empty table cell: the first quote below holds one {%- endcomment -%}
+{%- assign c = c | replace: ' ', ' ' | replace: '&nbsp;', ' ' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' -%}
 
 {%- comment -%} tidy the lines: no indents, one blank line at most, and a list marker joined to its text {%- endcomment -%}
 {%- assign lines = c | split: nl -%}
