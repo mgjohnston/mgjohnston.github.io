@@ -3,6 +3,7 @@ layout: post
 title: Three Weeks of Running
 categories: [running]
 tags: [5k, New Year]
+image: /images/21daysrunning.png
 series: 5k-a-day
 series_label: "three weeks"
 ---

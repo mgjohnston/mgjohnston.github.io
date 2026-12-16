@@ -3,6 +3,7 @@ layout: post
 title: "Petrol has never been so cheap (revisited)"
 categories: [data]
 tags: [petrol, inflation, python, claude]
+image: /images/petrol26-fig1-2000-pounds.png
 series: petrol
 series_label: "2026"
 ---

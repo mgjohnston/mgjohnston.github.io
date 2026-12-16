@@ -3,6 +3,7 @@ layout: post
 title: Meet the writers of the competitions - British Biology Olympiad
 categories: [charity]
 tags: [ukbc, bbo]
+image: /images/joshmatt1.jpeg
 ---
 This blog was written by Kim Ngan Luu Hoang for [UKBC](https://web.archive.org/web/20250324221422/https://ukbiologycompetitions.org/meet-the-writers-of-the-competitions-british-biology-olympiad/) and is reproduced here.
 

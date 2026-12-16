@@ -3,6 +3,7 @@ layout: post
 title: Country Wines (3) - Elderflower Champagne
 categories: [brewing]
 tags: [wine, hobby, elderflower]
+image: /images/elderflower-preferment-with-lemons-20260526.jpg
 series: country-wines
 series_label: "elderflower"
 ---

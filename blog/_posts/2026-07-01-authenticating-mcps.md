@@ -3,6 +3,7 @@ layout: post
 title: "Authenticating MCPs: three ways we do it"
 categories: [ai]
 tags: [mcp, authentication, oauth, claude, jollyes, kaggle]
+image: /images/kaggle-mcp-20260701.png
 series: jollyes-ai
 series_label: "MCP auth"
 ---

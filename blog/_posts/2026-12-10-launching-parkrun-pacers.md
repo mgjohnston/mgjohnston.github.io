@@ -4,6 +4,7 @@ title: "Launching parkrun pacers: Facebook, Reddit and WhatsApp"
 date: 2026-12-10 12:20:00 +0000
 categories: [running, data]
 tags: [parkrun, analytics, reddit, facebook, launch]
+image: /images/parkrun-pacers-launch-traffic.png
 series: parkrun-pacers
 series_label: "launch"
 ---

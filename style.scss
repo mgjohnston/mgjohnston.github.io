@@ -251,6 +251,20 @@ nav {
 // .main
 //
 
+// Share links under a post (_includes/share.html): quiet, like the series line
+.share {
+  margin: 0.6em 0 0;
+  font-family: $helveticaNeue;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: $gray;
+
+  a {
+    white-space: nowrap;
+  }
+}
+
 // Category filter above the post list (index.html); hidden until its script runs
 .filter {
   margin: -20px 0 10px;

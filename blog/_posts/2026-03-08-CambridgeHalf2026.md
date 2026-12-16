@@ -3,6 +3,7 @@ layout: post
 title: Cambridge Half Marathon for Cambridgeshire Community Foundation
 categories: [running, charity]
 tags: [half marathon, cambridge, fundraising]
+image: /images/CambHalf26-me.jpg
 ---
 Ran the [TTP Cambridge Half Marathon](https://cambridgehalfmarathon.com/) today in support of the **[Cambridgeshire Community Foundation](https://www.cambscf.org.uk/campaign/cambridgehalf2026/fundraiser/128/)**, which raises funds and awards grants to local charities tackling inequality and disadvantage across the county.
 

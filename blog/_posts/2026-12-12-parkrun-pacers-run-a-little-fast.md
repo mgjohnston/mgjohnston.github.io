@@ -4,6 +4,7 @@ title: "Parkrun pacers prefer to run a little fast"
 date: 2026-12-12
 categories: [running, data]
 tags: [running, parkrun, statistics, data]
+image: /images/parkrun-pacers-early-late.png
 series: parkrun-pacers
 series_label: "statistics"
 ---

@@ -73,9 +73,26 @@ sass:
   style: :expanded # You might prefer to minify using :compressed
 
 # Use the following plug-ins
-gems:
+plugins:
   - jekyll-sitemap # Create a sitemap using the official Jekyll sitemap gem
   - jekyll-feed # Create an Atom feed using the official Jekyll feed gem
+  - jekyll-seo-tag # Description, Open Graph and Twitter tags for link preview cards
+
+# Link previews (jekyll-seo-tag). A post's `image:` front matter picks its card picture;
+# anything without one falls back to the profile photo below.
+lang: en_GB
+logo: /images/profile.jpg
+author: Matthew Johnston
+social:
+  name: Matthew Johnston
+  links:
+    - https://www.linkedin.com/in/matthew-g-johnston
+    - https://github.com/mgjohnston
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: /images/profile.jpg
 
 # Exclude these files from your production _site
 exclude:

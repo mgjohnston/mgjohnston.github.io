@@ -3,6 +3,7 @@ layout: post
 title: Petrol has never been so cheap
 categories: [data]
 tags: [petrol, R]
+image: /images/PetrolPriceUnadj.png
 series: petrol
 series_label: "2020"
 ---

@@ -3,6 +3,7 @@ layout: post
 title: Mapping all my runs in Cambridge to celebrate a 70-week streak
 categories: [running, ai]
 tags: [running, cambridge, coding]
+image: /images/cambridge-runs-2025-01-01_2026-05-27.png
 ---
 Strava proudly told me today I had achieved a 70-week activity streak; meaning I've recorded something every calendar week back to January 2025.
 

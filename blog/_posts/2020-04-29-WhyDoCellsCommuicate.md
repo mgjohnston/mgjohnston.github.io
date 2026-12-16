@@ -3,6 +3,7 @@ layout: post
 title: Why do cells communicate?
 categories: [science]
 tags: [plasmodesmata]
+image: /images/CommFig1.png
 ---
 This blog was written by me for [JIC Communications](https://www.jic.ac.uk/blog/multicellularity-how-and-why-cells-communicate/) and is reproduced here.
 

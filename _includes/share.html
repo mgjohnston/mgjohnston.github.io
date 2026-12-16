@@ -1,0 +1,36 @@
+{%- comment -%}
+  Share links for a post. Each carries UTM tags so shared visits show by network in
+  analytics; the canonical tag (jekyll-seo-tag) keeps search engines on the clean URL.
+{%- endcomment -%}
+{%- assign url = page.url | absolute_url -%}
+{%- assign utm = "utm_medium=social&utm_campaign=share&utm_source=" -%}
+{%- assign title = page.title | url_encode | replace: "+", "%20" -%}
+{%- capture linkedin %}{{ url }}?{{ utm }}linkedin{% endcapture -%}
+{%- capture facebook %}{{ url }}?{{ utm }}facebook{% endcapture -%}
+{%- capture reddit %}{{ url }}?{{ utm }}reddit{% endcapture -%}
+{%- capture whatsapp %}{{ url }}?{{ utm }}whatsapp{% endcapture -%}
+{%- capture email %}{{ url }}?utm_medium=email&utm_campaign=share&utm_source=email{% endcapture -%}
+{%- capture copied %}{{ url }}?utm_medium=share&utm_campaign=share&utm_source=copied_link{% endcapture -%}
+<p class="share">Share:
+  <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ linkedin | url_encode }}" target="_blank" rel="noopener">LinkedIn</a> ·
+  <a href="https://www.facebook.com/sharer/sharer.php?u={{ facebook | url_encode }}" target="_blank" rel="noopener">Facebook</a> ·
+  <a href="https://www.reddit.com/submit?url={{ reddit | url_encode }}&amp;title={{ title }}" target="_blank" rel="noopener">Reddit</a> ·
+  <a href="https://wa.me/?text={{ title }}%20{{ whatsapp | url_encode }}" target="_blank" rel="noopener">WhatsApp</a> ·
+  <a href="mailto:?subject={{ title }}&amp;body={{ email | url_encode }}">Email</a><span class="copy-link" hidden> ·
+  <a href="{{ copied }}" data-copy>Copy link</a></span>
+</p>
+<script>
+  // Copy link only appears where the clipboard API works
+  (function () {
+    var a = document.querySelector('.share [data-copy]');
+    if (!a || !navigator.clipboard) return;
+    a.parentNode.hidden = false;
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      navigator.clipboard.writeText(a.href).then(function () {
+        a.textContent = 'Copied';
+        setTimeout(function () { a.textContent = 'Copy link'; }, 2000);
+      });
+    });
+  })();
+</script>
