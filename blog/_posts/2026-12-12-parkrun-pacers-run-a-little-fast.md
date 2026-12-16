@@ -2,7 +2,7 @@
 layout: post
 title: "Parkrun pacers prefer to run a little fast"
 date: 2026-12-12
-categories: [running]
+categories: [running, data]
 tags: [running, parkrun, statistics, data]
 ---
 *I paced at parkrun for the first time on Saturday and came in four seconds early. To find out whether that was any good, I collected two years of results for every UK parkrun.*

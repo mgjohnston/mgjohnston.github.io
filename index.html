@@ -4,9 +4,10 @@ layout: default
 
 <div class="filter" hidden>
   <a href="#all" data-cat="all">All</a>
-  <a href="#ai" data-cat="ai">AI</a>
-  <a href="#coding" data-cat="coding">Coding</a>
+  <a href="#ai" data-cat="ai">AI &amp; code</a>
+  <a href="#data" data-cat="data">Data &amp; stats</a>
   <a href="#running" data-cat="running">Running</a>
+  <a href="#other" data-cat="other">Other</a>
 </div>
 
 <div class="posts">
@@ -29,12 +30,18 @@ layout: default
 </div>
 
 <script>
-  // Filter the list by category; the hash (/#ai) keeps the choice linkable and survives Back
+  // Filter the list by category; the hash (/#ai) keeps the choice linkable and survives Back.
+  // "Other" is every post in none of the named categories (brewing, science, charity).
+  var main = ['ai', 'data', 'running'];
   function filterPosts() {
     var cat = location.hash.slice(1);
     if (!document.querySelector('.filter a[data-cat="' + cat + '"]')) cat = 'all';
     document.querySelectorAll('.posts .post').forEach(function (p) {
-      p.hidden = cat !== 'all' && p.dataset.cats.split(' ').indexOf(cat) < 0;
+      var cats = p.dataset.cats.split(' ');
+      var show = cat === 'all' ? true
+        : cat === 'other' ? !main.some(function (c) { return cats.indexOf(c) >= 0; })
+        : cats.indexOf(cat) >= 0;
+      p.hidden = !show;
     });
     document.querySelectorAll('.filter a').forEach(function (a) {
       a.classList.toggle('active', a.dataset.cat === cat);

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Petrol has never been so cheap (revisited)"
-categories: [coding]
+categories: [data]
 tags: [petrol, inflation, python, claude]
 ---
 *In 2020 I adjusted UK petrol prices for inflation and found that lockdown petrol was the cheapest since 2000. I've run it again with six more years of data. Even after the Ukraine war, petrol is "cheaper" than when I was in school.*

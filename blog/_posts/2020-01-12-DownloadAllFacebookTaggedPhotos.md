@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Download all of your tagged photos from Facebook
-categories: [coding]
+categories: [ai]
 tags: [python, hobby, facebook]
 ---
 

@@ -1,7 +1,7 @@
 ---
 layout: post
 title: 538 Riddler - Can You Get A Haircut Already?  
-categories: [coding]
+categories: [data]
 tags: [538riddler, R]
 ---
 From Dave Moran comes a question we’ve all faced at some point when waiting in line for a haircut:

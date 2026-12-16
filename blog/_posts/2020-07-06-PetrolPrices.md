@@ -1,7 +1,7 @@
 ---
 layout: post
 title: Petrol has never been so cheap
-categories: [blog, coding]
+categories: [blog, data]
 tags: [petrol, R]
 ---
 I remember as a child, that petrol was always under £1/litre. During the current pandemic, it hit the news that petrol, once again, was nearing the £1/litre mark. It made me wonder, how expensive is petrol today?

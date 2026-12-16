@@ -1,7 +1,7 @@
 ---
 layout: post
 title: "Visualising data science: a view for every model, now that front ends are cheap"
-categories: [ai]
+categories: [ai, data]
 tags: [machine-learning, xgboost, shap, maps, visualisation, open-data, jollyes]
 ---
 *A map shows you things a table of postcodes can't. AI tools now let us build front ends that explain model decisions for everything we do.*

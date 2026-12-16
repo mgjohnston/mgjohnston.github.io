@@ -1,7 +1,7 @@
 ---
 layout: post
 title: 538Riddler - Can you stay in your lane?
-categories: [ coding]
+categories: [data]
 tags: [538riddler, R]
 ---
 Answer to the [Riddler Express](https://fivethirtyeight.com/features/can-you-stay-in-your-lane/) (03/07) 
