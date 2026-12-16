@@ -424,6 +424,17 @@ nav {
     text-transform: uppercase;
     color: $gray;
 
+    // The series name links to the series page: dark and bold, so it reads as the
+    // label of the line and not as one of the posts in it
+    > a {
+      color: $darkGray;
+      font-weight: bold;
+
+      &:hover, &:active {
+        color: $blue;
+      }
+    }
+
     span {
       white-space: nowrap;
     }
