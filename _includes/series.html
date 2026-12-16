@@ -1,12 +1,15 @@
 {%- comment -%}
-  One line linking every post in this post's series, newest first, like the feed.
-  Needs `series:` and `series_label:` in front matter; names live in _data/series.yml.
+  One line per series this post is in, linking every post in it, newest first like the feed.
+  Front matter: `series: parkrun-pacers` (or a list, `series: [jollyes-ai, parkrun-pacers]`)
+  and `series_label:` (this post's short name in the line). Names live in _data/series.yml.
+  The series name links to the home page filtered to that series (/#slug).
   Each item and its separator sit in one span so a wrapped line never breaks inside them.
 {%- endcomment -%}
-{%- if page.series -%}
-{%- assign parts = site.posts | where: "series", page.series -%}
-<p class="series">{{ site.data.series[page.series] | default: page.series }}: {% for p in parts -%}
+{%- assign slugs = page.series | join: ',' | split: ',' -%}
+{%- for slug in slugs -%}
+{%- assign parts = site.posts | where: "series", slug -%}
+<p class="series"><a href="{{ site.baseurl }}/#{{ slug }}">{{ site.data.series[slug] | default: slug }}</a>: {% for p in parts -%}
 <span>{%- if p.url == page.url -%}{{ p.series_label }}{%- else -%}<a href="{{ site.baseurl }}{{ p.url }}">{{ p.series_label }}</a>{%- endif -%}{%- unless forloop.last %} ·{% endunless -%}</span>
 {%- unless forloop.last -%}{{ ' ' }}{%- endunless -%}
 {%- endfor %}</p>
-{%- endif -%}
+{% endfor -%}

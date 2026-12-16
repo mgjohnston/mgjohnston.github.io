@@ -308,6 +308,16 @@ nav {
   }
 }
 
+// Series name after the date in the post list; filters the list to that series
+.series-chip {
+  font-family: $helveticaNeue;
+  font-style: normal;
+  font-size: 13px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
 .posts > .post[hidden] {
   display: none;
 }
@@ -353,6 +363,11 @@ nav {
   // A series' posts, one small line (_includes/series.html); tucked under the TL;DR when there is one
   .tldr + .series {
     margin-top: -1.7em;
+  }
+
+  // A post in two series: the second line sits just under the first
+  .series + .series {
+    margin-top: -1.4em;
   }
 
   .series {
