@@ -40,6 +40,7 @@ backend REST /api/private/*  ──►  Postgres (one row per repo)
         ▲
         └── read back by AI agents over the MCP
 ```
+{: data-alt="Pipeline diagram: an Airflow DAG starts an ECS Fargate task, the review agent, which clones each repo and skips it if HEAD is unchanged. It scopes to git-tracked files, with digesters for .dtsx packages and DAGs, then makes one summarise pass that produces facts JSON, a human view and a machine view, with the model set by config (OpenAI, Anthropic or Bedrock). The result goes through the backend REST API into Postgres, one row per repo, and AI agents read it back over the MCP."}
 
 The agent never touches the database directly. It writes through `/api/private/*` with a service token, so the backend stays the single Postgres writer (and reader). The `digesters` box is the step I want to dwell on: it runs before the model and decides what the model is given to read.
 

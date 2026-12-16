@@ -44,6 +44,7 @@ store shelf       2     0     0     0     0
                   Monday's allocation run fills Thursday's
                   lorry, and the DC has none to send
 ```
+{: data-alt="Timeline, Monday to Friday. DC stock is 0, 0, 400, 400, 400 and the store shelf is 2, 0, 0, 0, 0. Monday's allocation run fills Thursday's lorry and the DC has none to send. The lorry arrives on Thursday with none on board. On Friday Claude looks at the DC and sees 400."}
 
 The DC was empty on Monday and Tuesday and restocked on Wednesday. By Friday it looks fine, so the cause has gone from the place Claude was looking.
 
@@ -107,6 +108,7 @@ AFTER
 
 Claude shares the same pricing science
 ```
+{: data-alt="Before and after diagram. Before: Claude reads raw price and stock tables while the pricing tool reads cleaned prices, elasticity and sales, so Claude has no pricing science and does its own thing. After: one shared pricing core holds all the pricing science. Claude reaches it by MCP call and the pricing tool by API call, so both share the same pricing science."}
 
 The availability tool is the third one built like this, after pricing and marketing.
 

@@ -51,6 +51,7 @@ VM agent: render compose → provision Postgres → docker compose up -d → reg
       ▼
 Caddy: per-host TLS → https://fix-nav.quiz.preview.matthew-johnston.com
 ```
+{: data-alt="Deploy flow: a git push of the branch fix-nav. GitHub Actions builds the web and api images and pushes them to GHCR tagged with the commit. An HMAC-signed POST to /deploy reaches the VM agent, which renders a compose file, provisions Postgres, runs docker compose up -d and registers the host. Caddy serves it with its own TLS certificate at https://fix-nav.quiz.preview.matthew-johnston.com"}
 
 One `preview.yaml` per repo says which branches are throwaway previews and which are pinned:
 

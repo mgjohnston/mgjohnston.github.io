@@ -56,3 +56,4 @@ meanWait<-c(meanWait,mean(waitTimed))
 mean(meanWait)
 hist(meanWait)
 ```
+{: data-alt="R simulation of the wait for Tiffany. Each haircut in progress has a random time left out of 15 minutes, and the customer ahead holds out for Tiffany a quarter of the time. It averages 1,000 runs of 1,000 waits and plots a histogram of the means."}

@@ -36,6 +36,7 @@ In-memory Maps  (recsByAnchor, loyaltyTopN, fingerprintByCustomer, …)
    ▼
 Public recs API   +   Private segments API
 ```
+{: data-alt="Stack diagram: three Snowflake stored procedures (category codes, recommendations, loyalty) export to S3. An Express service on Fargate loads both CSVs into in-memory maps, which serve a public recommendations API and a private segments API."}
 
 The infrastructure cost is roughly the same as my [stateful MCP server for retail analytics](/stateful-retail-analyst-mcp/): ~$10/month, with no database in the request path.
 
@@ -52,6 +53,7 @@ S J E W  X1Y1T1  X2Y2T2  X3Y3T3  X4Y4T4  X5Y5T5  K
 │  └─ lifestage mask: junior (J) / senior (E) spend last few months
 └─ species mask  (any spend over 180d, by species)
 ```
+{: data-alt="Layout of the fingerprint: a species mask, a two-character lifestage mask (junior and senior spend), a breadth character, up to five three-character entries that each give a spend tier for one department, category and subcategory, and a checksum."}
 
 A new cold-start customer who has only ever bought a Christmas dog toy looks like `b0021` (5 chars: Dog species, no junior/senior signal, breadth 2, checksum 1). A multi-pet senior-cat household with diversified spend looks like `nA4Ax7M9aB7Bc6Cb5gC2y`: that's the whole customer!
 
@@ -104,6 +106,7 @@ POST /api/private/segments/count
   ]
 }
 ```
+{: data-alt="Example request to the segments count API: customers with any cat spend whose fingerprint contains cat food at tier 1 or above and does not contain cat litter."}
 
 Under the hood:
 
@@ -114,6 +117,7 @@ for (const [loyaltyNumber, mask] of speciesMaskMap) {
   result.push(loyaltyNumber);
 }
 ```
+{: data-alt="TypeScript loop over every customer's species mask: skip those whose mask doesn't match, skip those whose fingerprint fails the filters, and collect the rest."}
 
 One iteration per customer, each a few bitwise ops and a short loop over ≤5 fingerprint entries. Returns in <100ms.
 

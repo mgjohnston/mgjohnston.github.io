@@ -37,6 +37,7 @@ The traditional answer is to either rules-engine it (brittle) or pay a labelling
      category litter, subcategory wood, brand jollyes,
      promo yes, size big }
    ```
+   {: data-alt="Two basket lines written as plain words for the LLM to read: quantity, product name, department, category, subcategories, brand, promotion and size."}
 
 2. **Ask an LLM, in free text, why this customer shopped.** Output is messy but informative: *"new pet, dog treats and food, new puppy, dog care essentials"*. Cost: **£0.50 for 100 baskets, ~2 minutes.**
 
@@ -76,6 +77,7 @@ Pipeline:
 Ground "truth"   →   Data (LLM-described)   →   Predictions
 from a human         from a postcode             (XGBoost on embeddings)
 ```
+{: data-alt="Pipeline: ground truth from a human, then data an LLM describes from a postcode, then predictions from XGBoost on the embeddings."}
 
 1. **Ask an LLM to survey the postcode.**
 
@@ -86,6 +88,7 @@ from a human         from a postcode             (XGBoost on embeddings)
             "The retail park comprises approximately 76,000 sq ft
              and is anchored by Morrisons (supermarket food..."
    ```
+   {: data-alt="The prompt: a system message casting the LLM as an expert retail surveyor, a few worked examples, then the postcode. The answer is surveyor-style prose about the retail park, drawn from a Google search."}
 
 2. **Clean the text.**
 3. **Embed it.**

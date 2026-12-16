@@ -44,6 +44,7 @@ DuckDB (in-memory)
    ▼
 Daily Snowflake exports → S3 (Airflow)
 ```
+{: data-alt="Stack diagram: Claude.ai signs in through Entra ID SSO to an MCP server (Node and Express), which queries an in-memory DuckDB loaded from daily Snowflake exports that Airflow writes to S3."}
 
 Total infrastructure cost: roughly $10/month - one always-on Fargate task, an S3 bucket, and one daily ECS export task. This set-up has enough capacity for our enterprise and has no variable cost with increased querying.
 

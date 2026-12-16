@@ -74,6 +74,7 @@ Caddy ──► /api/*   ──► api: Flask
                                           ▼
                                      Postgres 16
 ```
+{: data-alt="Architecture diagram: the scraper on my laptop fetches a results page from parkrun, parses it and POSTs the rows to /api/pages. Caddy sends /api/ requests to the Flask api and everything else to nginx, which calls the api over the internal network. The api reads and writes Postgres 16."}
 
 (The scraper runs on my laptop at home because parkrun refuses requests from hosting providers.)
 

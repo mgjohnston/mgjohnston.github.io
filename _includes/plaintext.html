@@ -1,0 +1,213 @@
+{%- comment -%}
+  A post's rendered HTML as plain text, for blog.txt. Pass the HTML as include.html.
+
+    images       IMAGE: and the alt text
+    code blocks  CODE: and a description. Write it under the block's closing fence, as
+                 {: data-alt="What the code or diagram shows"}
+    iframes      EMBED: and the title and address
+    links        the link text, then the address in brackets
+    headings     ## and ###, list items - or 1., table rows as cells with | between
+    footnotes    [1] in the text, then a numbered list under "Notes:"
+
+  The series line is left out. Liquid has no regular expressions, so each step splits
+  the HTML on a tag and puts it back together.
+{%- endcomment -%}
+{%- capture nl %}
+{% endcapture -%}
+{%- assign c = include.html -%}
+
+{%- comment -%} the series line {%- endcomment -%}
+{%- assign parts = c | split: '<p class="series">' -%}
+{%- capture c -%}
+  {%- for p in parts -%}
+    {%- if forloop.first -%}
+      {{- p -}}
+    {%- else -%}
+      {%- assign head = p | split: '</p>' | first -%}
+      {{- p | remove_first: head | remove_first: '</p>' -}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- comment -%} code blocks: the description is the data-alt on the div that opens just before the pre {%- endcomment -%}
+{%- assign parts = c | split: '<pre' -%}
+{%- assign prev = '' -%}
+{%- capture c -%}
+  {%- for p in parts -%}
+    {%- if forloop.first -%}
+      {{- p -}}
+    {%- else -%}
+      {%- assign desc = 'no description' -%}
+      {%- if prev contains 'data-alt="' -%}
+        {%- assign cand = prev | split: 'data-alt="' | last -%}
+        {%- unless cand contains '</' -%}
+          {%- assign desc = cand | split: '"' | first -%}
+        {%- endunless -%}
+      {%- endif -%}
+      {%- assign head = p | split: '</pre>' | first -%}
+      {{- nl }}CODE: {{ desc }}{{ nl -}}
+      {{- p | remove_first: head | remove_first: '</pre>' -}}
+    {%- endif -%}
+    {%- assign prev = p -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- comment -%} images {%- endcomment -%}
+{%- assign parts = c | split: '<img' -%}
+{%- capture c -%}
+  {%- for p in parts -%}
+    {%- if forloop.first -%}
+      {{- p -}}
+    {%- else -%}
+      {%- assign tag = p | split: '>' | first -%}
+      {%- assign alt = '' -%}
+      {%- if tag contains 'alt="' -%}
+        {%- assign alt = tag | split: 'alt="' | last | split: '"' | first -%}
+      {%- endif -%}
+      IMAGE: {{ alt }}{{ p | remove_first: tag | remove_first: '>' -}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- comment -%} iframes {%- endcomment -%}
+{%- assign parts = c | split: '<iframe' -%}
+{%- capture c -%}
+  {%- for p in parts -%}
+    {%- if forloop.first -%}
+      {{- p -}}
+    {%- else -%}
+      {%- assign tag = p | split: '>' | first -%}
+      {%- assign title = '' -%}
+      {%- assign src = '' -%}
+      {%- if tag contains 'title="' -%}
+        {%- assign title = tag | split: 'title="' | last | split: '"' | first -%}
+      {%- endif -%}
+      {%- if tag contains 'src="' -%}
+        {%- assign src = tag | split: 'src="' | last | split: '"' | first -%}
+      {%- endif -%}
+      {%- assign head = p | split: '</iframe>' | first -%}
+      EMBED: {{ title }} ({{ src }}){{ p | remove_first: head | remove_first: '</iframe>' -}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- comment -%} footnote marks {%- endcomment -%}
+{%- assign parts = c | split: '<sup id="fnref' -%}
+{%- capture c -%}
+  {%- for p in parts -%}
+    {%- if forloop.first -%}
+      {{- p -}}
+    {%- else -%}
+      {%- assign head = p | split: '</sup>' | first -%}
+      {%- assign num = head | split: '</a>' | first | split: '>' | last -%}
+      [{{ num }}]{{ p | remove_first: head | remove_first: '</sup>' -}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- comment -%} numbered lists: number each item. @@N@@ marks the end of a list marker for the last step {%- endcomment -%}
+{%- assign parts = c | split: '<ol' -%}
+{%- capture c -%}
+  {%- for p in parts -%}
+    {%- if forloop.first -%}
+      {{- p -}}
+    {%- else -%}
+      {%- assign head = p | split: '</ol>' | first -%}
+      {%- assign items = head | split: '<li' -%}
+      <ol
+      {%- for item in items -%}
+        {%- if forloop.first -%}
+          {{- item -}}
+        {%- else -%}
+          {{- forloop.index0 }}.@@N@@<x-li{{ item -}}
+        {%- endif -%}
+      {%- endfor -%}
+      {{- p | remove_first: head -}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- comment -%} tables: one line a row {%- endcomment -%}
+{%- assign parts = c | split: '<table' -%}
+{%- capture c -%}
+  {%- for p in parts -%}
+    {%- if forloop.first -%}
+      {{- p -}}
+    {%- else -%}
+      {%- assign head = p | split: '</table>' | first -%}
+      {%- assign t = head | strip_newlines | replace: '  ', ' ' | replace: '  ', ' ' | replace: '  ', ' ' | replace: '  ', ' ' | replace: '  ', ' ' | replace: '  ', ' ' -%}
+      {%- assign t = t | replace: '> <', '><' | replace: '</th></tr>', '</tr>' | replace: '</td></tr>', '</tr>' -%}
+      {%- assign t = t | replace: '</th>', ' | ' | replace: '</td>', ' | ' | replace: '</tr>', nl -%}
+      <table{{ t }}{{ p | remove_first: head -}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- comment -%} links: the address after the text, unless it is a link within the page or the text is the address {%- endcomment -%}
+{%- assign parts = c | split: '<a href="' -%}
+{%- capture c -%}
+  {%- for p in parts -%}
+    {%- if forloop.first -%}
+      {{- p -}}
+    {%- else -%}
+      {%- assign url = p | split: '"' | first -%}
+      {%- assign head = p | split: '</a>' | first -%}
+      {%- assign text = head | split: '>' | last -%}
+      {%- assign start = url | slice: 0 -%}
+      {%- assign show = true -%}
+      {%- if start == '#' or text == url -%}
+        {%- assign show = false -%}
+      {%- endif -%}
+      {%- if start == '/' -%}
+        {%- assign url = url | prepend: site.url -%}
+      {%- endif -%}
+      <a href="{{ head }}{% if show %} ({{ url }}){% endif %}{{ p | remove_first: head -}}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- comment -%} headings, bullets, rules and line breaks, then drop every tag that is left {%- endcomment -%}
+{%- assign c = c | replace: '<h1', '# <h1' | replace: '<h2', '## <h2' | replace: '<h3', '### <h3' | replace: '<h4', '#### <h4' -%}
+{%- assign c = c | replace: '<li', '-@@N@@<li' | replace: '<hr', '---<hr' | replace: '<sup>', '^' -%}
+{%- assign brk = nl | append: '<br' -%}
+{%- assign notes = nl | append: 'Notes:' | append: nl | append: '<div class="footnotes"' -%}
+{%- assign c = c | replace: '<br', brk | replace: '<div class="footnotes"', notes -%}
+{%- assign c = c | remove: '&#8617;' | remove: '&#xfe0e;' | strip_html -%}
+{%- assign c = c | replace: '&nbsp;', ' ' | replace: '&lt;', '<' | replace: '&gt;', '>' | replace: '&quot;', '"' | replace: '&#39;', "'" | replace: '&amp;', '&' -%}
+
+{%- comment -%} tidy the lines: no indents, one blank line at most, and a list marker joined to its text {%- endcomment -%}
+{%- assign lines = c | split: nl -%}
+{%- assign pending = '' -%}
+{%- assign gap = false -%}
+{%- assign started = false -%}
+{%- capture out -%}
+  {%- for line in lines -%}
+    {%- assign l = line | strip -%}
+    {%- if l == '' -%}
+      {%- if pending == '' -%}
+        {%- assign gap = true -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- assign emit = true -%}
+      {%- if l contains '@@N@@' -%}
+        {%- assign bits = l | split: '@@N@@' -%}
+        {%- if bits.size == 1 -%}
+          {%- assign pending = bits | first | append: ' ' -%}
+          {%- assign emit = false -%}
+        {%- else -%}
+          {%- assign l = l | replace: '@@N@@', ' ' -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if emit -%}
+        {%- if gap and started -%}
+          {{- nl -}}
+        {%- endif -%}
+        {{- pending }}{{ l }}{{ nl -}}
+        {%- assign pending = '' -%}
+        {%- assign gap = false -%}
+        {%- assign started = true -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+{{- out -}}

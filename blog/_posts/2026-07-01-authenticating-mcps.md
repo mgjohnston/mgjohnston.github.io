@@ -56,6 +56,7 @@ From here I had two choices. Reinstall the MCP locally in Claude Code with the t
   }
 }
 ```
+{: data-alt="Claude Code MCP config: a server named kaggle, run with npx mcp-remote against https://www.kaggle.com/mcp, with the token passed in an Authorization: Bearer header."}
 
 Or just let Claude Code use the Kaggle CLI - that was easiest.
 
@@ -82,6 +83,7 @@ You might say this is exactly what Kaggle offers by adding a token into a header
 ```
 https://mcp.matthew-johnston.com/mcp?token=XXX
 ```
+{: data-alt="The MCP address with the token as a query parameter: https://mcp.matthew-johnston.com/mcp?token=XXX"}
 
 We follow the same pattern at Jollyes wherever the tools are quick, short-lived, or light-touch, so a full SSO set-up isn't worth it.
 
