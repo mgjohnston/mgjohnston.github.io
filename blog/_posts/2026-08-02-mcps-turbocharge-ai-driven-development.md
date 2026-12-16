@@ -4,7 +4,7 @@ title: "Letting Claude check its own work: a preview for every branch on a £20 
 categories: [ai]
 tags: [mcp, agents, claude, deployment, postgres, jollyes]
 series: ai-in-production
-series_label: "branch previews"
+series_label: "closing the loop"
 ---
 *My side projects all deploy to one £20-a-year VM, and an MCP lets Claude read their logs and databases. So when I was sure I'd lost Alaska, Claude checked production rather than take my word for it.*
 
