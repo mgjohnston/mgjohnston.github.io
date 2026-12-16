@@ -6,6 +6,9 @@
 jollyes-ai:
   name: AI at Jollyes
   url: /series/ai-at-jollyes/
+deterministic-mcp:
+  name: Deterministic MCPs
+  url: /series/deterministic-mcps/
 parkrun-pacers:
   name: parkrun pacers
   url: /series/parkrun-pacers/
