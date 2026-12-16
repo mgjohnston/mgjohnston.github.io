@@ -3,9 +3,13 @@ layout: post
 title: Country Wines (3) - Elderflower Champagne
 categories: [brewing]
 tags: [wine, hobby, elderflower]
+series: country-wines
+series_label: "elderflower"
 ---
 
 The elderflowers are out - time for elderflower champagne. I wrote about this in the JIC Student Newsletter years ago, and it's been on my wish list since then to get round to making (since 2019?).
+
+{% include series.html %}
 
 ### Elderflower Champagne
 

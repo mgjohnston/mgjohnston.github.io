@@ -1,0 +1,8 @@
+# Series names, keyed by the `series:` slug in a post's front matter.
+# Each post in a series also sets `series_label:` (its short name in the series line)
+# and puts {% include series.html %} where the line should appear.
+jollyes-ai: AI at Jollyes
+parkrun-pacers: parkrun pacers
+petrol: Petrol prices
+5k-a-day: 5k a day
+country-wines: Country wines

@@ -11,7 +11,7 @@ ref-journal: Zenodo
 ref-vol:
 ref-doi: 10.5281/zenodo.4326968
 preprint-doi: NA
-pdf-link: publication/pdf/Johnston-2020-Bootstrap-1.0.0.zip
+pdf-link: publication/pdf/Johnston-2020-Bootstrap-v1.0.0.zip
 ---
 Archive of scripts used in Johnston and Faulkner, New Phytologist (2020)
 

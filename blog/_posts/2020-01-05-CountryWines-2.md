@@ -3,9 +3,13 @@ layout: post
 title: Country Wines (2) - Pineapples
 categories: [brewing]
 tags: [wine, hobby]
+series: country-wines
+series_label: "pineapples"
 ---
 
-Afer a roaring success, or rather learning experience of [perry and mead](CountryWines-1/), it is time for more homebrew.
+Afer a roaring success, or rather learning experience of [perry and mead](/CountryWines-1/), it is time for more homebrew.
+
+{% include series.html %}
 
 ### Pineapple Wine
 

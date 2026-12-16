@@ -2,8 +2,10 @@
 layout: post
 title: "Launching parkrun pacers: Facebook, Reddit and WhatsApp"
 date: 2026-12-10 12:20:00 +0000
-categories: [running]
+categories: [running, data]
 tags: [parkrun, analytics, reddit, facebook, launch]
+series: parkrun-pacers
+series_label: "launch"
 ---
 *Lessons from launching my first personal microsite: I shared [parkrun pacers](https://parkrun-pacers.matthew-johnston.com/?utm_source=blog) on Reddit and Facebook on Tuesday, about a thousand people came, and Reddit banned me for two hours.*
 
@@ -18,7 +20,7 @@ tags: [parkrun, analytics, reddit, facebook, launch]
 - Crawlers fetched three times as many pages as people did.
 </div>
 
-<p class="series"><a href="/parkrun-pacers-run-a-little-fast/">pacer statistics</a> · <a href="/how-parkrun-pacers-is-built/">pacer build</a> · pacer launch</p>
+{% include series.html %}
 
 ## Counting without cookies
 

@@ -1,12 +1,12 @@
 ---
 layout: post
 title: Mapping all my runs in Cambridge to celebrate a 70-week streak
-categories: [running]
+categories: [running, ai]
 tags: [running, cambridge, coding]
 ---
 Strava proudly told me today I had achieved a 70-week activity streak; meaning I've recorded something every calendar week back to January 2025.
 
-This gladly gave me an excuse to play with the Strava API and build a small app I've been thinking about. It started when I saw a post a long time ago about someone who ran every road in their area[^hn-original]. Since then, I've seen [promotional pizza drawings](https://www.linkedin.com/posts/marcel-khan-a2579362_january-does-what-january-does-dry-jan-share-7414654516324872192-w4BH/) and there are loads of websites that allow you to [get a poster of your half marathon]({% post_url 2026-03-08-CambridgeHalf2026 %}). Similar to running every road, I wanted to see everywhere I've been in the last 70 weeks. 
+This gladly gave me an excuse to play with the Strava API and build a small app I've been thinking about. It started when I saw a post a long time ago about someone who ran every road in their area[^hn-original]. Since then, I've seen [promotional pizza drawings](https://www.linkedin.com/posts/marcel-khan-a2579362_january-does-what-january-does-dry-jan-share-7414654516324872192-w4BH/) and there are loads of websites that allow you to [get a poster of your half marathon]({% post_url blog/2026-03-08-CambridgeHalf2026 %}). Similar to running every road, I wanted to see everywhere I've been in the last 70 weeks. 
 
 I built a simple UI over the Strava API to pull the last N weeks, and draw them out on a map. 
 

@@ -3,8 +3,12 @@ layout: post
 title: One Month of Running 5k a day
 categories: [running]
 tags: [5k, New Year]
+series: 5k-a-day
+series_label: "one month"
 ---
 Day 31. A month ago I couldn't run; today I closed out January on the beach on Friday evening to celebrate.
+
+{% include series.html %}
 
 The headline numbers from Strava:
 

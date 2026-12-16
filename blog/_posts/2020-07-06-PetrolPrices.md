@@ -1,10 +1,14 @@
 ---
 layout: post
 title: Petrol has never been so cheap
-categories: [blog, data]
+categories: [data]
 tags: [petrol, R]
+series: petrol
+series_label: "2020"
 ---
 I remember as a child, that petrol was always under £1/litre. During the current pandemic, it hit the news that petrol, once again, was nearing the £1/litre mark. It made me wonder, how expensive is petrol today?
+
+{% include series.html %}
 
 The [RAC](https://www.racfoundation.org/data/uk-pump-prices-over-time) generously provides this data, plotted below.
 

@@ -3,9 +3,13 @@ layout: post
 title: Country Wines (1) - Pears
 categories: [brewing]
 tags: [wine, hobby]
+series: country-wines
+series_label: "pears"
 ---
 
 After a summer of a pear a day, there was still several kilos of pears left on my tree. What better to attempt than homemade perry?
+
+{% include series.html %}
 
 (With apologies to CJJ Berry - First Steps in Winemaking)
 

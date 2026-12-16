@@ -4,6 +4,8 @@ title: "Code golf for parkrun pacers: 21 million results, one round trip a page"
 date: 2026-12-11 12:10:00 +0000
 categories: [ai]
 tags: [parkrun, flask, postgres, performance, claude, deployment]
+series: parkrun-pacers
+series_label: "build"
 ---
 *My first round of code golf to maximise speed, minimise page size and optimise database storage.*
 
@@ -17,7 +19,7 @@ tags: [parkrun, flask, postgres, performance, claude, deployment]
 - Crawlers and LLMs can read every page too, so they're only allowed on the five that name nobody.
 </div>
 
-<p class="series"><a href="/parkrun-pacers-run-a-little-fast/">pacer statistics</a> · pacer build · <a href="/launching-parkrun-pacers/">pacer launch</a></p>
+{% include series.html %}
 
 I paced at parkrun on Saturday morning, sketched a first version in my head that evening and started in earnest on Sunday. By Sunday evening it was deployed and scraping every UK parkrun, and on Tuesday at 10 am I shared it. Nearly all of the commits were written by Claude, in web Claude Code sessions, several running at once while I did something else.
 

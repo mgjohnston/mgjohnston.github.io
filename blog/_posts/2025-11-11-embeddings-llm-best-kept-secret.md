@@ -1,8 +1,10 @@
 ---
 layout: post
 title: "Embeddings: LLM's best kept secret?"
-categories: [ai]
+categories: [ai, data]
 tags: [embeddings, llm, retail, jollyes]
+series: jollyes-ai
+series_label: "embeddings"
 ---
 *Combining LLMs with traditional AI to solve new problems in minutes for pennies*
 
@@ -14,6 +16,8 @@ tags: [embeddings, llm, retail, jollyes]
 - The most important embeddings to the model are seldom the most important dimensions for your use case.
 - You can reuse the embeddings across different use cases, picking out different dimensions which are important to you.
 </div>
+
+{% include series.html %}
 
 Most AI conversations are around the headline models - GPT-5 / Claude - in generative use cases. Embeddings get almost no look in, but they are at the heart of the maths which drive LLMs. Most LLM providers provide incredibly cheap and fast embedding endpoints. I will show here, with two examples, how you can use embeddings with the classical ML toolbox, and unlock problems that used to need a human in the loop or lengthy research.
 

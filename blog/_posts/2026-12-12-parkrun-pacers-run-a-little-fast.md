@@ -4,6 +4,8 @@ title: "Parkrun pacers prefer to run a little fast"
 date: 2026-12-12
 categories: [running, data]
 tags: [running, parkrun, statistics, data]
+series: parkrun-pacers
+series_label: "statistics"
 ---
 *I paced at parkrun for the first time on Saturday and came in four seconds early. To find out whether that was any good, I collected two years of results for every UK parkrun.*
 
@@ -17,7 +19,7 @@ tags: [running, parkrun, statistics, data]
 - Sadly, I probably won’t get better as practice, hills and crowds don’t affect the average.
 </div>
 
-<p class="series">pacer statistics · <a href="/how-parkrun-pacers-is-built/">pacer build</a> · <a href="/launching-parkrun-pacers/">pacer launch</a></p>
+{% include series.html %}
 
 I was solo this week at parkrun and my legs were tired from a mid-week run, so I was going to trot round before [Mill Road Fair](https://www.millroadwinterfair.org/). As I arrived, I saw it was a pacing week with some bibs left over, I chose an easy 32 for my first attempt – believing having a few minutes in hand (a new favourite Claudism) would make my pacing better – over my other option of 29.
 

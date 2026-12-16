@@ -2,7 +2,9 @@
 layout: post
 title: "Digesting a codebase before a model reads it"
 categories: [ai]
-tags: [agents, documentation, mcp, claude, grounding]
+tags: [agents, documentation, mcp, claude, grounding, jollyes]
+series: jollyes-ai
+series_label: "codebase wiki"
 ---
 *Across every organisation I've worked in, documentation is either missing or, once written, out of date. So, we've stopped treating it as something people maintain and made agents regenerate it on every code change.*
 
@@ -14,6 +16,8 @@ tags: [agents, documentation, mcp, claude, grounding]
 - To help produce better outputs, key files from the repos (like DAGs or SSIS packages which are too big, convoluted, or unsafe to feed in raw) are digested deterministically first.
 - There's a fun symmetry between each file being pre-digested into an information-rich summary and the project as a whole condensing the estate into a summary other agents query: like Russian dolls of information.
 </div>
+
+{% include series.html %}
 
 ## The stack
 

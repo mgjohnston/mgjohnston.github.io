@@ -3,6 +3,8 @@ layout: post
 title: "Fingerprinting every loyalty customer in 20 characters"
 categories: [ai, data]
 tags: [recommendations, personalisation, snowflake, jollyes, retail]
+series: jollyes-ai
+series_label: "fingerprints"
 ---
 *How a tiny per-customer encoding turns our weekly basket analysis into real-time personalised recommendations - and now also powers voucher targeting.*
 
@@ -14,6 +16,8 @@ tags: [recommendations, personalisation, snowflake, jollyes, retail]
 - The same fingerprint has already found a second role: the marketing team reads it sideways to pick audiences like *"cat customers who buy food but not litter"*.
 - Validation was run through Claude over our [MCP server](/stateful-retail-analyst-mcp/) - it samples real customers with real baskets, and understands in natural language whether the recommendations feel 'right'.
 </div>
+
+{% include series.html %}
 
 ## The stack
 

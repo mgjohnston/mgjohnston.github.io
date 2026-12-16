@@ -3,6 +3,8 @@ layout: post
 title: "Visualising data science: a view for every model, now that front ends are cheap"
 categories: [ai, data]
 tags: [machine-learning, xgboost, shap, maps, visualisation, open-data, jollyes]
+series: jollyes-ai
+series_label: "model maps"
 ---
 *A map shows you things a table of postcodes can't. AI tools now let us build front ends that explain model decisions for everything we do.*
 
@@ -14,6 +16,8 @@ tags: [machine-learning, xgboost, shap, maps, visualisation, open-data, jollyes]
 - That lets us demo an idea and its outcome very quickly, see which data is pulling the model and why, or see it through the customer's eyes.
 - The Jollyes views can't go on a blog, so there's a dummy to click on below: coffee shops across 35,672 English neighbourhoods. Looking at it showed me four things the scores didn't.
 </div>
+
+{% include series.html %}
 
 I like exploring data by looking at it. My team are very used to me hand-drawing diagrams and schemas. I think a picture shows you something that tables don't, especially on geospatial datasets. Do we really think shoppers from *Royal* Tunbridge Wells will flow to Tonbridge? You don't see that from a list of postcodes.
 

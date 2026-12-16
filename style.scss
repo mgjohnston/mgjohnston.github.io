@@ -336,9 +336,13 @@ nav {
     }
   }
 
-  // A series' other posts, one small line under the TL;DR.
+  // A series' posts, one small line (_includes/series.html); tucked under the TL;DR when there is one
+  .tldr + .series {
+    margin-top: -1.7em;
+  }
+
   .series {
-    margin: -1.7em 0 2.4em;
+    margin: 0 0 2em;
     padding: 0.6em 1.2em;
     background: lighten($lightGray, 4%);
     border-radius: 3px;
@@ -347,6 +351,10 @@ nav {
     letter-spacing: 1px;
     text-transform: uppercase;
     color: $gray;
+
+    span {
+      white-space: nowrap;
+    }
   }
 
   blockquote {

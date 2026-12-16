@@ -3,9 +3,13 @@ layout: post
 title: One Week of Running 5k a day
 categories: [running]
 tags: [5k, New Year]
+series: 5k-a-day
+series_label: "one week"
 ---
 
 I can't run. I've never been a runner and thought I never would be - until this New Year's.
+
+{% include series.html %}
 
 I set myself the challenge of running at least 5k everyday, at any pace: even walking.
 

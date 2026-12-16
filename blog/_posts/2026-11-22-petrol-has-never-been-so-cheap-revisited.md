@@ -3,6 +3,8 @@ layout: post
 title: "Petrol has never been so cheap (revisited)"
 categories: [data]
 tags: [petrol, inflation, python, claude]
+series: petrol
+series_label: "2026"
 ---
 *In 2020 I adjusted UK petrol prices for inflation and found that lockdown petrol was the cheapest since 2000. I've run it again with six more years of data. Even after the Ukraine war, petrol is "cheaper" than when I was in school.*
 
@@ -15,6 +17,8 @@ tags: [petrol, inflation, python, claude]
 - A week's average pay bought 568 litres in February, the most in records going back to 2000. An hour on the minimum wage bought 9.3 litres, nearly twice what it bought in 2000.
 - New cars also go further on a litre. In the average new petrol car, a week's pay went about twice as many miles in February as it did in 2000.
 </div>
+
+{% include series.html %}
 
 Six years ago, in the first lockdown, petrol was heading back towards £1 a litre and I [wondered how cheap that really was](/PetrolPrices/). I took the pump price, divided out inflation and found that in pounds of the year 2000, petrol had sat at around 70p a litre for two decades and had just dropped to 60p.[^data]
 

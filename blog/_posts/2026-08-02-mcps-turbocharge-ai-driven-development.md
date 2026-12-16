@@ -3,6 +3,8 @@ layout: post
 title: "Letting Claude check its own work: a preview for every branch on a £20 VM"
 categories: [ai]
 tags: [mcp, agents, claude, deployment, postgres, jollyes]
+series: jollyes-ai
+series_label: "branch previews"
 ---
 *My side projects all deploy to one £20-a-year VM, and an MCP lets Claude read their logs and databases. So when I was sure I'd lost Alaska, Claude checked production rather than take my word for it.*
 
@@ -15,6 +17,8 @@ tags: [mcp, agents, claude, deployment, postgres, jollyes]
 - That loop found why a sequencing job had fallen from a hundred runs to only five every ten minutes, and showed that I hadn't lost Alaska after all.
 - We work the same way at Jollyes. Claude has MCPs for our codebase wiki, our sales and stock data and the store systems, so it can check its answers against what's live.
 </div>
+
+{% include series.html %}
 
 I came back to my turn in Frontlines, a Risk-style game and one of my side projects, and the recap said *"Your lines held, no territory lost"*, but I was sure I'd lost Alaska.
 

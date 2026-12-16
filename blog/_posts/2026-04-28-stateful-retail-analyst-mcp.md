@@ -3,6 +3,8 @@ layout: post
 title: "A stateful MCP analyst: enforced agent curriculum and attention management"
 categories: [ai]
 tags: [claude, mcp, llm, bi, jollyes]
+series: jollyes-ai
+series_label: "MCP analyst"
 ---
 *How we are changing BI at Jollyes Pets on a $10/month VM*
 
@@ -13,6 +15,8 @@ tags: [claude, mcp, llm, bi, jollyes]
 - The server is **stateful**: it enforces a curriculum (`about` → `describe_table` → `query`) so the model can't query a table it hasn't been briefed on, and self-corrects when it tries to.
 - That gating doubles as **context management**: only relevant schema, joins, and business caveats load on demand, preserving attention and keeping the connector lightweight enough to stay always-on.
 </div>
+
+{% include series.html %}
 
 > "Is Uber performing well?"
 

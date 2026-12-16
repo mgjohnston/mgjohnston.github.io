@@ -3,6 +3,8 @@ layout: post
 title: "Authenticating MCPs: three ways we do it"
 categories: [ai]
 tags: [mcp, authentication, oauth, claude, jollyes, kaggle]
+series: jollyes-ai
+series_label: "MCP auth"
 ---
 *MCP authentication gives us more than just security: we use it for dynamic tool registration and personalisation. Inspired by auth errors on the Kaggle MCP.*
 
@@ -13,6 +15,8 @@ tags: [mcp, authentication, oauth, claude, jollyes, kaggle]
 - At Jollyes we authenticate Claude.ai three ways: OAuth 2.0 over SSO (the main one), no auth (when we're happy to share), or a hash in the URL.
 - Knowing who is calling allows more than security. It unlocks my favourite MCP trick: **dynamic tool registration** - a different set of tools, and personalised tool descriptions, per user.
 </div>
+
+{% include series.html %}
 
 I've subscribed to Kaggle's emails for over ten years and only entered a competition once. Yesterday, one caught my eye - [cell tracking during development](https://www.kaggle.com/competitions/biohub-cell-tracking-during-development/) - because it's closely aligned to a postdoc friend's work. She's spent the last several years counting and measuring plant cells in [MorphoGraphX](https://www.mpipz.mpg.de/MorphoGraphX), and in the last month has made huge strides building custom viewers and human-in-the-loop tools with Claude Code (more on that idea in another post soon). I thought I'd try the same approach in this Kaggle competition.
 
