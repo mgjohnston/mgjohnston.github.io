@@ -3,7 +3,7 @@ layout: post
 title: "Digesting a codebase before a model reads it"
 categories: [ai]
 tags: [agents, documentation, mcp, claude, grounding, jollyes]
-series: jollyes-ai
+series: ai-in-production
 series_label: "codebase wiki"
 ---
 *Across every organisation I've worked in, documentation is either missing or, once written, out of date. So, we've stopped treating it as something people maintain and made agents regenerate it on every code change.*

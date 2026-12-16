@@ -3,7 +3,7 @@
 #   url:  the series page (series/<file>.md sets the same permalink)
 # Each post in a series also sets `series_label:` (its short name in the series line)
 # and puts {% include series.html %} where the line should appear.
-jollyes-ai:   # key kept from the series' old name, AI at Jollyes; posts use it
+ai-in-production:
   name: AI in production
   url: /series/ai-in-production/
 deterministic-mcp:

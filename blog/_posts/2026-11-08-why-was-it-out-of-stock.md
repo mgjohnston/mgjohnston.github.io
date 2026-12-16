@@ -3,7 +3,7 @@ layout: post
 title: "Why was it out of stock? The same answer whether you click or ask Claude"
 categories: [ai]
 tags: [mcp, claude, retail, availability, data-science]
-series: [jollyes-ai, deterministic-mcp]
+series: [ai-in-production, deterministic-mcp]
 series_label: "out of stock"
 ---
 *Asked why a shelf was empty, Claude would blame our distribution centre, which took a lot of assumptions. Our data science team built an availability tool where the answer comes from deterministic functions, and Claude just calls them.*

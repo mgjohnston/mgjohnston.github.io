@@ -4,7 +4,7 @@ title: "Authenticating MCPs: three ways we do it"
 categories: [ai]
 tags: [mcp, authentication, oauth, claude, jollyes, kaggle]
 image: /images/kaggle-mcp-20260701.png
-series: jollyes-ai
+series: ai-in-production
 series_label: "MCP auth"
 ---
 *MCP authentication gives us more than just security: we use it for dynamic tool registration and personalisation. Inspired by auth errors on the Kaggle MCP.*

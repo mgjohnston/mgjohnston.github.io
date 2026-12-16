@@ -1,7 +1,7 @@
 ---
 layout: series
 title: AI in production
-series: jollyes-ai
+series: ai-in-production
 permalink: /series/ai-in-production/
 redirect_from: /series/ai-at-jollyes/
 description: "AI in production at Jollyes, a UK pet retailer with over 100 stores: MCP servers for Claude, embeddings, customer fingerprints, a self-updating codebase wiki, stock availability and model maps."

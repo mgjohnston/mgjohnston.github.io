@@ -3,7 +3,7 @@ layout: post
 title: "Embeddings: LLM's best kept secret?"
 categories: [ai, data]
 tags: [embeddings, llm, retail, jollyes]
-series: jollyes-ai
+series: ai-in-production
 series_label: "embeddings"
 ---
 *Combining LLMs with traditional AI to solve new problems in minutes for pennies*

@@ -3,7 +3,7 @@ layout: post
 title: "A stateful MCP analyst: enforced agent curriculum and attention management"
 categories: [ai]
 tags: [claude, mcp, llm, bi, jollyes]
-series: jollyes-ai
+series: ai-in-production
 series_label: "MCP analyst"
 ---
 *How we are changing BI at Jollyes Pets on a $10/month VM*

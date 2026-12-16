@@ -3,7 +3,7 @@ layout: post
 title: "Fingerprinting every loyalty customer in 20 characters"
 categories: [ai, data]
 tags: [recommendations, personalisation, snowflake, jollyes, retail]
-series: jollyes-ai
+series: ai-in-production
 series_label: "fingerprints"
 ---
 *How a tiny per-customer encoding turns our weekly basket analysis into real-time personalised recommendations - and now also powers voucher targeting.*
