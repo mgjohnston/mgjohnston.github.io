@@ -1,0 +1,9 @@
+scenario,n,nsim,nboot,median_boot_pct,hl_boot_pct
+"A  type I: identical (mock vs mock)",20,1500,1000,1.2000,2.9333
+"A  type I: identical (mock vs mock)",30,1500,1000,1.5333,2.4667
+"A  type I: identical (mock vs mock)",50,1500,1000,0.8000,1.0667
+"A  type I: identical (mock vs mock)",100,1500,1000,0.1333,0.7333
+"P  power: Diao counts, medians 5 vs 8",20,1500,1000,19.6000,16.1333
+"P  power: Diao counts, medians 5 vs 8",30,1500,1000,26.4000,21.5333
+"P  power: Diao counts, medians 5 vs 8",50,1500,1000,39.1333,37.7333
+"P  power: Diao counts, medians 5 vs 8",100,1500,1000,59.6000,69.3333
