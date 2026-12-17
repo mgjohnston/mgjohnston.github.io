@@ -30,7 +30,7 @@ Outside of work I spent ten years on the board of [UK Biology Competitions](http
 
 ### What's next
 
-Next I'd like to be CTO again at a consumer or private-equity-backed business, take a forward-deployed or field CTO role at an AI lab, or do interim work on AI transformation. Ideally, one day, in biology or biotech.
+For my next role I'm looking at CTO positions at consumer or private-equity-backed businesses, forward-deployed or field CTO roles at an AI lab, and interim work leading AI transformation. Ideally, one day, in biology or biotech.
 
 I'm also open to non-executive director and charity trustee roles, so if you need education, technology, retail, biology or data experience, please reach out.
 
