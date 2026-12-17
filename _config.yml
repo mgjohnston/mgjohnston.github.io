@@ -8,6 +8,9 @@ name: Matthew Johnston
 # Short bio or description (displayed in the header)
 description: Technology executive in AI and retail
 
+# Second line of the header description (optional)
+description2: Biology PhD
+
 # URL of your avatar or profile pic (you could use your GitHub profile pic)
 avatar: /images/profile.jpg
 

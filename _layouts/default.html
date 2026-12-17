@@ -20,7 +20,7 @@
           <div class="site-info">
             {% comment %}One h1 per page: the site name on the home page, the post title elsewhere{% endcomment %}
             {% if page.url == "/" %}<h1 class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></h1>{% else %}<p class="site-name"><a href="{{ site.baseurl }}/">{{ site.name }}</a></p>{% endif %}
-            <p class="site-description">{{ site.description }}</p>
+            <p class="site-description">{{ site.description }}{% if site.description2 %}<br />{{ site.description2 }}{% endif %}</p>
           </div>
 
           <nav>
