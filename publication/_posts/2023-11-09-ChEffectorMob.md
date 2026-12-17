@@ -5,10 +5,10 @@ categories: publication
 
 work-type: paper
 ref-authors: Ohtsu M\*, Jennings J\*, **Johnston MG**, Breakspear A, Liu X, Stark K, Morris R, de Keijzer J, Faulkner C <br/> \*These authors contributed equally to this work.
-ref-year: 2023
+ref-year: 2024
 ref-title: Assaying effector cell-to-cell mobility in plant tissues identifies hypermobility and indirect manipulation of plasmodesmata
 ref-journal: MPMI
-ref-vol: Online ahead of print
+ref-vol: 37(2)
 ref-doi: 10.1094/MPMI-05-23-0052-TA
 preprint-doi: 10.1101/2021.01.13.426415 
 pdf-link: publication/pdf/OhtsuJennings2021bioRxiv.pdf
