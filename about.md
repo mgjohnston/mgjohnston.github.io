@@ -19,7 +19,8 @@ Outside of work I spent ten years on the board of [UK Biology Competitions](http
 - Built an [MCP analyst](/stateful-retail-analyst-mcp/) that connects Claude to our sales, stock and store systems. About 70 people use it each week, 93% of them are back the following week, and more than half use it over a hundred times a week.
 - Launched Uber Eats across the estate six weeks after the first conversation, doing the commercial negotiation and the integration code myself. It added 2% to like-for-like sales, about half of the group's growth that year.
 - Rebuilt the loyalty scheme in-house, moving from points to stamps. This led to 25% more new customers returning for a second shop and four times as many members redeeming, and cut running costs by 90%.
-- Rewrote the payments gateway, which cut failed payments by 99%.
+- Relaunched the website, raising conversion 50% with no loss of organic traffic. Moved local orders to two-hour store-to-door delivery with Uber Direct, which cut cost to serve by about 20%.
+- Rewrote the payments gateway by hand (pre-Claude Code!), cutting failed payments by 99%.
 
 #### Sainsbury's, Head of Data Science, 2022 to 2024
 
