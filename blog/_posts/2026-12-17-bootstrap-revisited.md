@@ -27,7 +27,7 @@ Six years on, I asked Claude to reassess it. It rewrote the test in C and then d
 
 ![Three panels of how often each test gives p below 0.05 as the samples in each group rise from 10 to 100. With no difference at all, MWW stays near 5%, Mood's median test rises from 1.8% to 4.4% and the median bootstrap falls from 1.6% to 0.5%. With the same median but different shapes, MWW rises from 8% to 48%, Mood's reaches 9.6% and the bootstrap stays near 2%. With a real difference in medians, MWW reaches 93%, Mood's 89% and the bootstrap 60%]({{ site.baseurl }}/images/bootstrap-revisited.png)
 
-The middle panel is the paper's argument, made with real data. Diao et al. (2018) counted how many layers of cells GFP reached in two genotypes. Both medians are 2 layers, and the means are 1.65 and 1.84. Drawing samples from those two sets of counts, MWW calls a significant difference 8% of the time at 10 a group and 48% at 100. It isn't wrong that the groups differ, but it is wrong if the question is whether the median moved. The bootstrap never goes above 2.5%.
+The middle panel is the paper's argument, made with real data. Diao et al. (2018) counted how many layers of cells GFP reached in two genotypes. Both medians are 2 layers, and the means are 1.65 and 1.84. Drawing samples from those two sets of counts, MWW calls a significant difference 8% of the time at 10 a group and 48% at 100. It isn't wrong that the groups differ, but it is wrong if the question is whether the median moved. The bootstrap never goes above 2.5%. (Most of that 48% turns out to be a shift too small for a median of whole numbers to show. With it removed MWW still gives 10%: see the aside further down.)
 
 ## Whole numbers break the bootstrap
 
@@ -60,6 +60,25 @@ The first four rows should read 5%, and the last should be high.
 Mood's is right where ours is wrong. With nothing to find it gives 4.4%, and from 30 a group upwards it finds more real differences than the bootstrap. At 100 a group it finds nearly as many as MWW. So the power our test gives up isn't the price of testing medians.
 
 However, Mood's isn't a correct test of medians on counts either. With equal medians and different shapes it gives 7% to 10%, and in two of those three rows it is no better than MWW. The reason is whole numbers again. Both layer medians are 2, but 12% of the wild type's sites spread further than 2 layers and 15% of the mutant's, and the share above the median is what Mood's compares.
+
+<details markdown="1">
+<summary><strong>Aside: the same five rows as decimals</strong></summary>
+
+To see how much of this is down to whole numbers, Claude ran the five rows again as decimals. Every count had up to half a unit added or taken away at random, so 7 cells becomes anything from 6.5 to 7.5. That keeps each group's shape and removes the ties. In the four rows with nothing to find, the second group was then shifted until the two medians matched exactly.
+
+| At 100 a group, as decimals | Bootstrap | Mood's | MWW |
+|---|---|---|---|
+| Nothing to find | 3.4% | 3.6% | 4.6% |
+| Same median, different shape (cell counts) | 4.2% | 4.4% | 7.2% |
+| Same median, five times the variance (simulated) | 4.8% | 4.5% | 6.2% |
+| Same median, different shape (layer counts) | 4.5% | 3.8% | 9.7% |
+| A real difference in medians | 80% | 89% | 95% |
+
+On decimals the paper is right. The bootstrap and Mood's both stay under 5% in every row, MWW still drifts up to between 6% and 10% where the shapes differ, and the bootstrap finds 80% of the real differences, not 60%.
+
+The layer row needs a caveat, though. As counts, both medians are 2. Smoothed, they are 1.56 and 1.82: a quarter of a layer that a median of whole numbers can't show. Most of MWW's 48% on the layer counts is that shift, since with it removed MWW gives 10%.
+
+</details>
 
 So none of the three is a clean test of "the medians are equal" on counts. MWW asks whether one group tends to be larger, Mood's asks whether the same share of each group sits above a pooled median, and ours asks about a difference in medians that can only move in half cells.
 

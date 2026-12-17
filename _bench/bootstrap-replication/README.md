@@ -42,6 +42,7 @@ from Cheval et al. 2020 and Diao et al. 2018 under CC BY 4.0.
 | `validate.c` | thin stdin/stdout harness used by `check_tests.py` |
 | `near_ties.py` | what the bootstrap's p-value does when the two sample medians are tied or a cell apart (not part of `run.sh`) |
 | `rounding_check.py` | the same normal draws as decimals and rounded to whole numbers (not part of `run.sh`) |
+| `decimals.py` | the five scenarios again on smoothed (decimal) versions of the same populations, medians matched exactly → `results_decimals.csv` (needs `dists.txt` from `prep.py`; not part of `run.sh`) |
 | `plot.py` | draws the blog post's figure from `results.csv` (needs `matplotlib`) |
 
 ## Scenarios
