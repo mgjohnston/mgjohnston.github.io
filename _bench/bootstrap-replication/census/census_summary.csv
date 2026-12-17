@@ -1,0 +1,11 @@
+set,n,tied,boot,mood,mww,mww_only,boot_only
+Tee 2023 (PNAS),42,3,25,29,29,4,0
+Tee 2026 (EMBO Rep),15,1,9,9,9,0,0
+Raven 2025 (bioRxiv),19,0,14,14,14,0,0
+Cheval 2020 (PNAS),27,6,11,13,14,3,0
+Ohtsu 2021 Fig 3b (normalised),6,0,4,4,4,0,0
+Ohtsu 2021 Fig 2+S2,15,1,4,7,8,4,0
+Ohtsu 2021 Fig 3a,15,6,2,7,7,5,0
+"More 2023, few values",153,119,1,28,30,29,0
+"More 2023, many values",42,21,1,6,9,8,0
+"Jang 2024, many values",90,7,2,4,5,3,0
