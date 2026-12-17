@@ -13,7 +13,8 @@ image: /images/bootstrap-revisited.png
 - In 2021 we showed that the Mann-Whitney-Wilcoxon (MWW) test finds "differences" between groups that have the same median, and proposed a bootstrap test of the medians instead. That part holds: on real layer counts with equal medians, MWW calls a difference 48% of the time at 100 samples a group, and the bootstrap 2%.
 - Our simulations drew decimals from smooth curves, but the test is used on counts of cells. On counts, with nothing to find, it gives a false positive 0.5% of the time at 100 a group, where it should give 5%.
 - The caution costs real findings. Where the medians truly differ (5 cells against 8), the bootstrap spots it 60% of the time at 100 a group, against 93% for MWW.
-- So on counts our test is safer than MWW, and weaker.
+- Mood's median test, which we left out of the paper, is more powerful (89%) and gives 4.4% when there is nothing to find. But with equal medians and different shapes it gives 7% to 10%, so it isn't a correct test of medians on counts either.
+- Our test was the only one to stay at or under 5% in every case. "More conservative" is a fairer word for it than "superior".
 </div>
 
 During my PhD in the Faulkner lab, we measured how well plant cells are connected by making a single cell produce GFP, a fluorescent protein, and counting how many cells it had spread to through the [plasmodesmata](/WhyDoCellsCommuicate/). The counts are whole numbers, they are skewed, and their shape changes between treatments. Most studies compared them with the MWW test.
@@ -42,11 +43,29 @@ The right panel is the cost. Diao et al.'s cell counts have a median of 5 in the
 
 A cautious test doesn't invent findings, though. Across every simulation with nothing to find, the bootstrap's false positives never passed 4.0%, so nothing here casts doubt on a result it called significant. It's the "no difference" results that deserve a second look.
 
-Claude also tried Mood's median test, which counts how many values in each group sit above the median of both groups pooled. It keeps most of MWW's power (89%), but where the shapes differ its false positives drift up to between 7% and 10% at 100 a group: a milder case of the MWW problem. So there's no drop-in replacement.
+## Mood's median test is more powerful, and also not quite right
+
+Claude added a test we left out of the paper. Mood's median test counts how many values in each group sit above the median of both groups pooled, so unlike MWW it is aimed at the median.
+
+| At 100 a group | Bootstrap | Mood's | MWW |
+|---|---|---|---|
+| Nothing to find | 0.5% | 4.4% | 5.2% |
+| Same median, different shape (cell counts) | 3.5% | 7.4% | 6.6% |
+| Same median, five times the variance (simulated counts) | 1.8% | 7.6% | 6.6% |
+| Same median, different shape (layer counts) | 2.1% | 9.6% | 47.6% |
+| A real difference in medians | 60% | 89% | 93% |
+
+The first four rows should read 5%, and the last should be high.
+
+Mood's is right where ours is wrong. With nothing to find it gives 4.4%, and from 30 a group upwards it finds more real differences than the bootstrap, nearly as many as MWW. So the power our test gives up isn't the price of testing medians.
+
+However, Mood's isn't a correct test of medians on counts either. With equal medians and different shapes it gives 7% to 10%, and in two of those three rows it is no better than MWW. The reason is whole numbers again. Both layer medians are 2, but 12% of the wild type's sites spread further than 2 layers and 15% of the mutant's, and the share above the median is what Mood's compares.
+
+So none of the three is a clean test of "the medians are equal" on counts. MWW asks whether one group tends to be larger, Mood's asks whether the same share of each group sits above a pooled median, and ours asks about a difference in medians that can only move in half cells.
 
 ## Closing
 
-The title needs a caveat. On count data the bootstrap is safer than MWW and weaker, and which matters more depends on whether you'd rather miss an effect or claim one that isn't there. The lesson I take is an old one: simulate from data that look like yours. We simulated from smooth curves and then used the test on whole numbers.
+The title needs a caveat. On count data the bootstrap was the only one of the three tests to stay at or under 5% in every case, but it gets there by giving a tenth of the false positives it should at 100 a group, and it finds about a third fewer real differences than MWW. "More conservative" is a fairer word than "superior", and with Mood's test in the paper it would have read as a trade-off, not a win. The lesson I take is an old one: simulate from data that look like yours. We simulated from smooth curves and then used the test on whole numbers.
 
 The code and every number above are in [this blog's repo](https://github.com/mgjohnston/mgjohnston.github.io/tree/master/_bench/bootstrap-replication), if you'd like to check Claude's working (or mine!).
 
