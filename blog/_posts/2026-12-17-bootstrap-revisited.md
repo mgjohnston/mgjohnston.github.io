@@ -57,7 +57,7 @@ Claude added a test we left out of the paper. Mood's median test counts how many
 
 The first four rows should read 5%, and the last should be high.
 
-Mood's is right where ours is wrong. With nothing to find it gives 4.4%, and from 30 a group upwards it finds more real differences than the bootstrap, nearly as many as MWW. So the power our test gives up isn't the price of testing medians.
+Mood's is right where ours is wrong. With nothing to find it gives 4.4%, and from 30 a group upwards it finds more real differences than the bootstrap. At 100 a group it finds nearly as many as MWW. So the power our test gives up isn't the price of testing medians.
 
 However, Mood's isn't a correct test of medians on counts either. With equal medians and different shapes it gives 7% to 10%, and in two of those three rows it is no better than MWW. The reason is whole numbers again. Both layer medians are 2, but 12% of the wild type's sites spread further than 2 layers and 15% of the mutant's, and the share above the median is what Mood's compares.
 
