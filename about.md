@@ -5,20 +5,43 @@ permalink: /about/
 ---
 
 ### Me
-I'm a technology executive who ships production AI inside enterprise — player-coach, hands-on with the code, accountable for the business outcome. As CTO at Jollyes (TDR-backed, 100+ stores) I lead the engineering and data team end-to-end: payments, store systems, data platform, and most recently a [stateful MCP server](/stateful-retail-analyst-mcp/) that lets non-technical colleagues query our retail warehouse conversationally through Claude.ai — replacing dashboards with grounded, business-aware answers. Before Jollyes I was Head of Marketing Data Science at Sainsbury's, leading the team that launched the AI recommendations engine cited in their quarterly results and tripled Argos' Meta ROAS.
 
-I hire, mentor, and ship alongside engineers. I work across the stack — Python, TypeScript/React/Node, AWS, Airflow, Terraform — and care more about the customer outcome than the architecture diagram. PhD in Biology from the John Innes Centre ([open access papers here](../publications/)). Recently finished 10 years on the board of [UK Biology Competitions](https://ukbiologycompetitions.org/) (5 as Chair), running biology exams for 70,000+ students a year across 1,000+ schools. I'm actively looking for new volunteering opportunities for the public benefit, so if you need education, technology, retail, biology, or data experience please reach out.
+Today I'm CTO at Jollyes Pets, a pet retailer with about 130 stores, backed by private equity (TDR). Before that I was Head of Data Science at Sainsbury's. I have a first in Natural Sciences from Cambridge and a PhD in Biology, and you can find my publications [here](../publications/).
 
-Based London/Cambridge, six months' notice, open to conversations about applied or forward-deployed AI engineering leadership. Always happy to talk shop on retail, AI in production, or biology education.
+At work I enjoy autonomy, getting things done, and seeing what I build reach real customers. As with all things, this only happens because of the people I work with, and building a team that delivers is the part of the job I like best. I'm still hands-on with the code. Retail has been enormous fun because it's fast and there are physical goods at the end of it.
 
-Here's a copy of my [one-page CV](../JohnstonCV.pdf).
+Outside of work I spent ten years on the board of [UK Biology Competitions](https://ukbiologycompetitions.org/), five of them as Chair. The charity runs biology competitions for more than 70,000 students a year across more than 1,000 schools. I also enjoy running (parkrun!), squash, skiing (off-piste and touring) and sailing.
+
+### Career highlights
+
+#### Jollyes Pets, CTO, 2024 to now
+
+- Built an [MCP analyst](/stateful-retail-analyst-mcp/) that connects Claude to our sales, stock and store systems. About 70 people use it each week, 93% of them are back the following week, and more than half use it over a hundred times a week.
+- Launched Uber Eats across the estate six weeks after the first conversation, doing the commercial negotiation and the integration code myself. It added 2% to like-for-like sales, about half of the group's growth that year.
+- Rebuilt the loyalty scheme in-house, moving from points to stamps. This led to 25% more new customers returning for a second shop and four times as many members redeeming, and cut running costs by 90%.
+- Rewrote the payments gateway, which cut failed payments by 99%.
+
+#### Sainsbury's, Head of Data Science, 2022 to 2024
+
+- Led two data science teams and an engineering team working on Nectar, which has 20 million customers.
+- Built new product recommenders for the website, which added more than £100 million of sales and were called out in the quarterly results.
+- Launched a personalised offer that brought in £10 million in six weeks, and was named Sainsbury's Employee of the Year.
+- Won DataIQ's "AI and data for good" award for helping customers make healthier choices.
+
+### What's next
+
+Next I'd like to be CTO again at a consumer or private-equity-backed business, take a forward-deployed or field CTO role at an AI lab, or do interim work on AI transformation. Ideally, one day, in biology or biotech.
+
+I'm also open to non-executive director and charity trustee roles, so if you need education, technology, retail, biology or data experience, please reach out.
+
+I'm based in London and Cambridge, on six months' notice. Here's my [one-page CV](../JohnstonCV.pdf).
 
 ### Site
 
-An archive of my [scientific publications](../publications/) with free-to-access PDFs of all the works I'm associated with, plus a collection of [posts](../) on AI in production, retail data, statistical riddles, and homebrew.
+An archive of my [scientific publications](../publications/), with free PDFs of everything I've worked on, and [posts](../) on AI in production, retail data, running, statistical riddles and homebrew.
 
 ### Contact me
 
 [hello@matthew-johnston.com](mailto:hello@matthew-johnston.com)
 
-Correct as of 10/05/2026
+Correct as of 17/12/2026
