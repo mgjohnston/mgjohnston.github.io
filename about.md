@@ -40,6 +40,8 @@ I'm based in London and Cambridge, on six months' notice. Here's my [one-page CV
 
 An archive of my [scientific publications](../publications/), with free PDFs of everything I've worked on, and [posts](../) on AI in production, retail data, running, statistical riddles and homebrew.
 
+Both are also available as plain text: [blog.txt](../blog.txt) and [publications.txt](../publications.txt).
+
 ### Contact me
 
 [hello@matthew-johnston.com](mailto:hello@matthew-johnston.com)
