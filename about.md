@@ -8,7 +8,7 @@ permalink: /about/
 
 Today I'm CTO at Jollyes Pets, a pet retailer with about 130 stores, backed by private equity (TDR). Before that I was Head of Data Science at Sainsbury's. I have a first in Natural Sciences from Cambridge and a PhD in Biology, and you can find my publications [here](../publications/).
 
-At work I enjoy autonomy, getting things done, and seeing what I build reach real customers. As with all things, this only happens because of the people I work with, and building a team that delivers is the part of the job I like best. I'm still hands-on with the code. Retail has been enormous fun because it's fast and there are physical goods at the end of it.
+At work I like seeing what I build reach real customers, and building the team that gets it there. I do my best work when I'm given a problem and the room to solve it. I'm still hands-on with the code. Retail has been enormous fun because it's fast and there are physical goods at the end of it.
 
 Outside of work I spent ten years on the board of [UK Biology Competitions](https://ukbiologycompetitions.org/), five of them as Chair. The charity runs biology competitions for more than 70,000 students a year across more than 1,000 schools. I also enjoy running (parkrun!), squash, skiing (off-piste and touring) and sailing.
 
